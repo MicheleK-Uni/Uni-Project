@@ -812,14 +812,6 @@ export function GuideRecommendedProducts({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => {
           const qty = uiState.basketQuantities[product.id] ?? 0;
-          const externalAction =
-            product.primaryExternalAction ??
-            (product.externalProviders && product.externalProviders.length > 0
-              ? {
-                  url: product.externalProviders[0].url,
-                  label: product.externalProviders[0].ctaLabel,
-                }
-              : null);
 
           return (
             <article
@@ -863,40 +855,29 @@ export function GuideRecommendedProducts({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF2EC] px-4 py-3">
-                <span className="tabular-nums text-sm font-bold text-[#124C48]">
-                  {formatEur(product.priceEur)}
-                  {product.billingFrequency === 'monthly'
-                    ? language === AppLanguage.EN
-                      ? ' / mo'
-                      : ' / Monat'
-                    : ''}
-                </span>
-                {product.isAddableToBasket ? (
-                  <button
-                    type="button"
-                    onClick={() => addToBasket(product.id)}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
-                  >
-                    <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>
-                      {qty > 0
-                        ? `${getLocalizedText(UiCopy.addedToBasketCta, language)} (${qty})`
-                        : getLocalizedText(UiCopy.addToBasketCta, language)}
-                    </span>
-                  </button>
-                ) : (
-                  externalAction && (
-                    <a
-                      href={externalAction.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39]"
-                    >
-                      <span>{getLocalizedText(externalAction.label, language)}</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    </a>
-                  )
-                )}
+                <div>
+                  <span className="tabular-nums text-sm font-bold text-[#124C48]">
+                    {formatEur(product.priceEur)}
+                    {product.billingFrequency === 'monthly'
+                      ? language === AppLanguage.EN
+                        ? '/month'
+                        : '/Monat'
+                      : ''}
+                  </span>
+                  {qty > 0 && (
+                    <p className="tabular-nums text-[11px] font-medium text-[#39847B]">
+                      {language === AppLanguage.EN ? `In basket: ${qty}` : `Im Warenkorb: ${qty}`}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => addToBasket(product.id)}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
+                >
+                  <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{getLocalizedText(UiCopy.addToBasketCta, language)}</span>
+                </button>
               </div>
             </article>
           );

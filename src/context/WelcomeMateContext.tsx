@@ -3,6 +3,7 @@ import { WelcomeMateCatalog } from '../data/welcomeMateCatalog';
 import { AppLanguage, PersonaId, type WelcomeMateUiState } from '../types/models';
 
 const STORAGE_KEY = 'welcomemate_prefs_v1';
+const DEMO_PHYSICAL_SHIPPING_EUR = 4.9;
 
 const DEFAULT_STATE: WelcomeMateUiState = {
   language: AppLanguage.EN,
@@ -29,7 +30,7 @@ function loadInitialState(): WelcomeMateUiState {
     if (parsed.basketQuantities && typeof parsed.basketQuantities === 'object') {
       for (const [k, v] of Object.entries(parsed.basketQuantities)) {
         const product = WelcomeMateCatalog.starterProducts.find((p) => p.id === k);
-        if (product?.isAddableToBasket && typeof v === 'number' && Number.isInteger(v) && v > 0) {
+        if (product && typeof v === 'number' && Number.isInteger(v) && v > 0) {
           basketQuantities[k] = v;
         }
       }
@@ -67,7 +68,11 @@ function loadInitialState(): WelcomeMateUiState {
 interface WelcomeMateContextValue {
   uiState: WelcomeMateUiState;
   totalBasketItems: number;
-  basketSubtotalEur: number;
+  oneTimeSubtotalEur: number;
+  monthlySubtotalEur: number;
+  hasPhysicalShippingItems: boolean;
+  demoShippingEur: number;
+  oneTimeTotalWithShippingEur: number;
   toastMessage: string | null;
   dismissToast: () => void;
   setLanguage: (language: AppLanguage) => void;
@@ -109,14 +114,38 @@ export function WelcomeMateProvider({ children }: { children: React.ReactNode })
     [uiState.basketQuantities],
   );
 
-  const basketSubtotalEur = useMemo(
-    () =>
-      Object.entries(uiState.basketQuantities).reduce((sum, [productId, qty]) => {
-        const product = WelcomeMateCatalog.starterProducts.find((p) => p.id === productId);
-        return sum + (product?.priceEur ?? 0) * qty;
-      }, 0),
-    [uiState.basketQuantities],
-  );
+  const basketTotals = useMemo(() => {
+    let oneTimeSubtotalEur = 0;
+    let monthlySubtotalEur = 0;
+    let hasPhysicalShippingItems = false;
+
+    for (const [productId, qty] of Object.entries(uiState.basketQuantities)) {
+      if (qty <= 0) continue;
+      const product = WelcomeMateCatalog.starterProducts.find((p) => p.id === productId);
+      if (!product) continue;
+
+      if (product.billingFrequency === 'monthly') {
+        monthlySubtotalEur += product.priceEur * qty;
+      } else {
+        oneTimeSubtotalEur += product.priceEur * qty;
+      }
+
+      if (product.requiresShipping) {
+        hasPhysicalShippingItems = true;
+      }
+    }
+
+    const demoShippingEur = hasPhysicalShippingItems ? DEMO_PHYSICAL_SHIPPING_EUR : 0;
+    const oneTimeTotalWithShippingEur = oneTimeSubtotalEur + demoShippingEur;
+
+    return {
+      oneTimeSubtotalEur,
+      monthlySubtotalEur,
+      hasPhysicalShippingItems,
+      demoShippingEur,
+      oneTimeTotalWithShippingEur,
+    };
+  }, [uiState.basketQuantities]);
 
   const setLanguage = useCallback((language: AppLanguage) => {
     setUiState((prev) => ({ ...prev, language }));
@@ -128,14 +157,14 @@ export function WelcomeMateProvider({ children }: { children: React.ReactNode })
 
   const addToBasket = useCallback((productId: string) => {
     const product = WelcomeMateCatalog.starterProducts.find((p) => p.id === productId);
-    if (!product || !product.isAddableToBasket) return;
+    if (!product) return;
 
     setUiState((prev) => {
       const currentQty = prev.basketQuantities[productId] ?? 0;
       const msg =
         prev.language === AppLanguage.EN
-          ? 'Added item to basket'
-          : 'Artikel in den Warenkorb gelegt';
+          ? 'Added to basket'
+          : 'In den Warenkorb gelegt';
       setToastMessage(msg);
       return {
         ...prev,
@@ -218,7 +247,11 @@ export function WelcomeMateProvider({ children }: { children: React.ReactNode })
     () => ({
       uiState,
       totalBasketItems,
-      basketSubtotalEur,
+      oneTimeSubtotalEur: basketTotals.oneTimeSubtotalEur,
+      monthlySubtotalEur: basketTotals.monthlySubtotalEur,
+      hasPhysicalShippingItems: basketTotals.hasPhysicalShippingItems,
+      demoShippingEur: basketTotals.demoShippingEur,
+      oneTimeTotalWithShippingEur: basketTotals.oneTimeTotalWithShippingEur,
       toastMessage,
       dismissToast,
       setLanguage,
@@ -233,7 +266,7 @@ export function WelcomeMateProvider({ children }: { children: React.ReactNode })
     [
       uiState,
       totalBasketItems,
-      basketSubtotalEur,
+      basketTotals,
       toastMessage,
       dismissToast,
       setLanguage,

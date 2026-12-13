@@ -387,8 +387,8 @@ export const housingGuide: GuideCategoryDetail = {
         de: 'Wo kann ich bezahlbare Möbel kaufen?',
       },
       answer: {
-        en: 'Affordable furniture in Germany is widely available at stores like IKEA and POCO, as well as second-hand on Kleinanzeigen. WelcomeMate also presents an illustrative Starter Furniture Package (EUR 500.00 one-time estimate) linking directly to these providers.',
-        de: 'Bezahlbare Möbel gibt es zum Beispiel bei IKEA, POCO oder gebraucht über Kleinanzeigen. WelcomeMate zeigt im Shop außerdem ein illustratives Starter-Möbelpaket (500,00 EUR Einmalschätzung) mit direkten Links zu diesen Anbietern.',
+        en: 'Affordable furniture in Germany is widely available at stores like IKEA and POCO, as well as second-hand on Kleinanzeigen. You can also add the Starter Furniture Package (EUR 500.00 one-time estimate) directly to your basket in the WelcomeMate shop.',
+        de: 'Bezahlbare Möbel gibt es zum Beispiel bei IKEA, POCO oder gebraucht über Kleinanzeigen. Im WelcomeMate-Shop kannst du außerdem das Starter-Möbelpaket (500,00 EUR Einmalschätzung) direkt in den Warenkorb legen.',
       },
     },
     {

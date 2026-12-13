@@ -19,12 +19,12 @@ export interface FaqCategorySection {
 export const shoppingAndServicesFaqs: GuideFaqItem[] = [
   {
     question: {
-      en: 'What is included in the Starter Furniture Package and is EUR 500.00 an official store price?',
-      de: 'Was ist im Starter-Möbelpaket enthalten und sind 500,00 EUR ein offizieller Händlerpreis?',
+      en: 'What is included in the Starter Furniture Package and is EUR 500.00 a one-time price?',
+      de: 'Was ist im Starter-Möbelpaket enthalten und ist 500,00 EUR ein Einmalpreis?',
     },
     answer: {
-      en: 'The Starter Furniture Package covers essential items for your first apartment: one bed, basic kitchen furniture and two cupboards. EUR 500.00 is an illustrative WelcomeMate one-time estimate rather than a verified offer from IKEA, POCO or Kleinanzeigen. Direct links on the product card take you to those external providers to check current availability and pricing.',
-      de: 'Das Starter-Möbelpaket umfasst eine Basisausstattung mit einem Bett, grundlegenden Küchenmöbeln und zwei Schränken. 500,00 EUR ist ein illustrativer Einmal-Schätzwert von WelcomeMate und kein bestätigtes Angebot von IKEA, POCO oder Kleinanzeigen. Über die direkten Links gelangst du zu den externen Anbietern.',
+      en: 'The Starter Furniture Package includes essential items for your first apartment: one bed, basic kitchen furniture and two cupboards. EUR 500.00 is an illustrative one-time purchase estimate in the WelcomeMate shop. You can also explore furniture stores like IKEA, POCO and Kleinanzeigen in our Housing and Accommodation guide.',
+      de: 'Das Starter-Möbelpaket umfasst eine Basisausstattung mit einem Bett, grundlegenden Küchenmöbeln und zwei Schränken. 500,00 EUR ist ein illustrativer Einmal-Schätzwert im WelcomeMate-Shop. Im Ratgeber Wohnen und Unterkunft findest du zudem hilfreiche Links zu IKEA, POCO und Kleinanzeigen.',
     },
   },
   {
@@ -33,28 +33,28 @@ export const shoppingAndServicesFaqs: GuideFaqItem[] = [
       de: 'Wie funktioniert das Komplett-Konnektivitätspaket?',
     },
     answer: {
-      en: 'It outlines an estimated monthly budget of EUR 100.00 for home internet, home Wi-Fi, landline telephone, a mobile plan and unlimited mobile data. Actual tariffs, speeds and contract durations depend on the selected provider, and the product page links directly to Telekom MagentaEINS, Vodafone Kombi and O2.',
-      de: 'Es beschreibt ein geschätztes Monatsbudget von 100,00 EUR für Festnetz-Internet, WLAN, Festnetztelefon, Mobilfunk und unbegrenzte Daten. Tatsächliche Preise und Konditionen hängen vom Anbieter ab; die Produktseite verlinkt direkt zu Telekom MagentaEINS, Vodafone Kombi und O2.',
+      en: 'It represents a monthly subscription at EUR 100.00 per month covering home internet, home Wi-Fi, landline telephone, a mobile plan and unlimited mobile data. You can add it directly to your basket, where monthly subscription costs are listed separately from one-time purchases without physical shipping fees.',
+      de: 'Es handelt sich um ein Monatsabonnement zu 100,00 EUR pro Monat für Festnetz-Internet, WLAN, Festnetztelefon, Mobilfunktarif und unbegrenzte Daten. Du kannst es direkt in den Warenkorb legen; Monatskosten werden dort getrennt von Einmalkäufen und ohne Versandkosten ausgewiesen.',
     },
   },
   {
     question: {
-      en: 'Can I book the Translation & Interpreting Service or Deutschlandticket through the WelcomeMate basket?',
-      de: 'Kann ich den Übersetzungsservice oder das Deutschlandticket über den WelcomeMate-Warenkorb buchen?',
+      en: 'Can I add services and monthly subscriptions like the Deutschlandticket to my WelcomeMate basket?',
+      de: 'Kann ich Services und Monatsabos wie das Deutschlandticket in den WelcomeMate-Warenkorb legen?',
     },
     answer: {
-      en: 'No. External subscriptions and official directory services such as the Complete Connectivity Package, the Translation & Interpreting Service and the Deutschlandticket redirect you directly to the external provider or official directory (Deutsche Bahn or Justiz-Übersetzerverzeichnis). They are not processed as WelcomeMate orders.',
-      de: 'Nein. Externe Abonnements und Verzeichnisdienste wie das Komplett-Konnektivitätspaket, der Übersetzungs- und Dolmetscherservice sowie das Deutschlandticket leiten direkt zu den jeweiligen Anbietern bzw. offiziellen Portalen (Deutsche Bahn oder Justiz-Übersetzerverzeichnis) weiter und werden nicht über den Warenkorb bestellt.',
+      en: 'Yes. Every physical item, bundle, service and monthly subscription in the WelcomeMate shop can be added directly to your basket. One-time costs, recurring monthly costs and applicable demo shipping for physical goods are calculated separately, and services or subscriptions never incur shipping charges.',
+      de: 'Ja. Alle physischen Artikel, Pakete, Services und Monatsabos im WelcomeMate-Shop lassen sich direkt in den Warenkorb legen. Einmalkosten, monatliche Kosten und Demo-Versandkosten für physische Waren werden getrennt berechnet; auf Services und Abonnements fallen keine Versandkosten an.',
     },
   },
   {
     question: {
-      en: 'Does the WelcomeMate Shop process real payments or physical shipments?',
-      de: 'Werden im WelcomeMate-Shop echte Zahlungen oder Lieferungen abgewickelt?',
+      en: 'Does the WelcomeMate Shop process real payments, subscriptions or physical shipments?',
+      de: 'Werden im WelcomeMate-Shop echte Zahlungen, Abos oder Lieferungen abgewickelt?',
     },
     answer: {
-      en: 'No. WelcomeMate sample starter items can be added to a local demonstration basket to preview an order summary, while external provider buttons open third-party websites directly in a new tab. No real payment or order takes place.',
-      de: 'Nein. Beispiel-Artikel von WelcomeMate können für eine Bestellvorschau lokal in den Warenkorb gelegt werden, während externe Anbieterbuttons direkt zu Drittanbietern führen. Es findet keine echte Zahlung oder Bestellung statt.',
+      en: 'No. WelcomeMate provides a simulated shopping basket and checkout preview saved locally in your browser. No real payment, shipping order or binding subscription contract is triggered.',
+      de: 'Nein. WelcomeMate bietet einen simulierten Warenkorb und eine lokal gespeicherte Bestellvorschau. Es werden keine echten Zahlungen, Lieferungen oder verbindlichen Aboverträge ausgelöst.',
     },
   },
 ];

@@ -320,8 +320,8 @@ export const utilitiesGuide: GuideCategoryDetail = {
         de: 'Wie kann ich Festnetz-Internet und einen Mobilfunktarif abschließen?',
       },
       answer: {
-        en: 'Check whether your apartment or WG already includes internet. If you need your own connection, compare providers such as Telekom MagentaEINS, Vodafone Kombi and O2 for combined home internet, Wi-Fi, landline and mobile plans. In our shop, the Complete Connectivity Package outlines an estimated budget of EUR 100.00 per month and links directly to these providers.',
-        de: 'Prüfe zuerst, ob in deiner Wohnung oder WG bereits Internet vorhanden ist. Für einen eigenen Anschluss kannst du Kombitarife von Anbietern wie Telekom MagentaEINS, Vodafone Kombi oder O2 vergleichen. Im Shop stellt das Komplett-Konnektivitätspaket ein geschätztes Monatsbudget von 100,00 EUR vor und verlinkt direkt zu den Anbietern.',
+        en: 'Check whether your apartment or WG already includes internet. If you need your own connection, compare providers such as Telekom MagentaEINS, Vodafone Kombi and O2 in the resources below, or add the Complete Connectivity Package (EUR 100.00 per month) directly to your basket in the WelcomeMate shop.',
+        de: 'Prüfe zuerst, ob in deiner Wohnung oder WG bereits Internet vorhanden ist. Für einen eigenen Anschluss kannst du Anbieter wie Telekom MagentaEINS, Vodafone Kombi oder O2 in den Ressourcen unten vergleichen oder im WelcomeMate-Shop das Komplett-Konnektivitätspaket (100,00 EUR pro Monat) direkt in den Warenkorb legen.',
       },
     },
     {

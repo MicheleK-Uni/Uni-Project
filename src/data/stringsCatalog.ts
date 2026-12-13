@@ -65,12 +65,12 @@ export const UiCopy = {
     de: 'Starter-Artikel & Pakete',
   },
   sectionFeaturedShopSubtitle: {
-    en: 'Curated essentials, service packages and direct links to external providers',
-    de: 'Ausgewählte Erstausstattung, Servicepakete und direkte Anbieterlinks',
+    en: 'Curated starter essentials, furniture bundles, services and monthly subscriptions',
+    de: 'Ausgewählte Starter-Artikel, Möbelpakete, Services und Monatsabonnements',
   },
   viewShopCta: { en: 'Open Shop', de: 'Zum Shop' },
-  addToBasketCta: { en: 'Add to Basket', de: 'In den Korb' },
-  addedToBasketCta: { en: 'Added', de: 'Im Korb' },
+  addToBasketCta: { en: 'Add to basket', de: 'In den Warenkorb' },
+  addedToBasketCta: { en: 'Add to basket', de: 'In den Warenkorb' },
 
   sectionJourneyTeaserTitle: {
     en: 'My Arrival Journey Preview',

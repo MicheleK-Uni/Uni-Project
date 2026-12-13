@@ -2,12 +2,29 @@ import { useNavigate } from 'react-router-dom';
 import { InfoNoticeBanner, SectionIntroCard } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
+import { WelcomeMateCatalog } from '../data/welcomeMateCatalog';
 import { AppLanguage, formatEur, getLocalizedText } from '../types/models';
 
 export function CheckoutPage() {
-  const { totalBasketItems, basketSubtotalEur, uiState, placeSimulatedOrder } = useWelcomeMate();
+  const {
+    totalBasketItems,
+    oneTimeSubtotalEur,
+    monthlySubtotalEur,
+    hasPhysicalShippingItems,
+    demoShippingEur,
+    oneTimeTotalWithShippingEur,
+    uiState,
+    placeSimulatedOrder,
+  } = useWelcomeMate();
   const lang = uiState.language;
   const navigate = useNavigate();
+
+  const itemsInBasket = Object.entries(uiState.basketQuantities)
+    .map(([id, qty]) => {
+      const product = WelcomeMateCatalog.starterProducts.find((p) => p.id === id);
+      return product && qty > 0 ? { product, qty } : null;
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
 
   const handleConfirm = () => {
     placeSimulatedOrder();
@@ -20,28 +37,105 @@ export function CheckoutPage() {
         title={lang === AppLanguage.EN ? 'Checkout Summary' : 'Checkout-Übersicht'}
         description={
           lang === AppLanguage.EN
-            ? 'Review your selected starter items below. No personal addresses, payment cards or billing details are collected here.'
-            : 'Prüfe unten deine ausgewählten Starter-Artikel. Es werden keine persönlichen Adressen, Zahlungskarten oder Abrechnungsdaten erfasst.'
+            ? 'Review your selected starter items, services and monthly subscriptions below. No personal addresses, payment cards or billing details are collected here.'
+            : 'Prüfe unten deine ausgewählten Starter-Artikel, Services und Monatsabonnements. Es werden keine persönlichen Adressen, Zahlungskarten oder Abrechnungsdaten erfasst.'
         }
       />
 
       <InfoNoticeBanner
         text={
           lang === AppLanguage.EN
-            ? 'No real payment or real order takes place during this checkout step. This view demonstrates the order confirmation flow only.'
-            : 'In diesem Schritt findet keine echte Zahlung und keine echte Bestellung statt. Die Ansicht dient ausschließlich zur Vorschau des Bestellablaufs.'
+            ? 'No real payment, shipping order or subscription contract takes place during this checkout step. This view demonstrates the order confirmation flow only.'
+            : 'In diesem Schritt findet keine echte Zahlung, keine Lieferung und kein verbindlicher Abovertrag statt. Die Ansicht dient ausschließlich zur Vorschau des Bestellablaufs.'
         }
       />
 
-      <section className="rounded-3xl border border-[#D0DDD9] bg-white p-6 space-y-2">
-        <p className="tabular-nums text-base font-medium text-[#172B29]">
-          {lang === AppLanguage.EN
-            ? `Items in basket: ${totalBasketItems}`
-            : `Artikel im Warenkorb: ${totalBasketItems}`}
-        </p>
-        <p className="tabular-nums font-display text-2xl font-bold text-[#124C48]">
-          {`${lang === AppLanguage.EN ? 'Estimated Total' : 'Geschätzter Gesamtbetrag'}: ${formatEur(basketSubtotalEur)}`}
-        </p>
+      {itemsInBasket.length > 0 && (
+        <section className="rounded-3xl border border-[#D0DDD9] bg-white p-6 space-y-3">
+          <h2 className="font-display text-lg font-semibold text-[#172B29]">
+            {lang === AppLanguage.EN
+              ? `Selected Items (${totalBasketItems})`
+              : `Ausgewählte Artikel (${totalBasketItems})`}
+          </h2>
+          <ul className="divide-y divide-[#EEF2EC]">
+            {itemsInBasket.map(({ product, qty }) => {
+              const isMonthly = product.billingFrequency === 'monthly';
+              const suffix = isMonthly ? (lang === AppLanguage.EN ? '/month' : '/Monat') : '';
+              return (
+                <li
+                  key={product.id}
+                  className="flex items-center justify-between gap-4 py-2.5 text-sm"
+                >
+                  <div>
+                    <p className="font-semibold text-[#172B29]">
+                      {getLocalizedText(product.title, lang)} × {qty}
+                    </p>
+                    <p className="text-xs text-[#475E5B]">
+                      {isMonthly
+                        ? lang === AppLanguage.EN
+                          ? 'Recurring monthly subscription'
+                          : 'Monatsabonnement'
+                        : lang === AppLanguage.EN
+                          ? 'One-time purchase'
+                          : 'Einmalig'}
+                    </p>
+                  </div>
+                  <span className="tabular-nums font-semibold text-[#124C48]">
+                    {formatEur(product.priceEur * qty)}
+                    {suffix}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      <section className="rounded-3xl border border-[#D0DDD9] bg-white p-6 space-y-3">
+        <div className="flex items-center justify-between gap-4 text-sm">
+          <span className="text-[#475E5B]">
+            {lang === AppLanguage.EN ? 'One-time costs' : 'Einmalkosten'}
+          </span>
+          <span className="tabular-nums font-semibold text-[#172B29]">
+            {formatEur(oneTimeSubtotalEur)}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 text-sm">
+          <span className="text-[#475E5B]">
+            {lang === AppLanguage.EN
+              ? hasPhysicalShippingItems
+                ? 'Applicable demo shipping costs (physical items)'
+                : 'Applicable demo shipping costs (no shipping on services or subscriptions)'
+              : hasPhysicalShippingItems
+                ? 'Anfallende Demo-Versandkosten (physische Artikel)'
+                : 'Anfallende Demo-Versandkosten (kein Versand für Services und Abos)'}
+          </span>
+          <span className="tabular-nums font-semibold text-[#172B29]">
+            {formatEur(demoShippingEur)}
+          </span>
+        </div>
+
+        {(oneTimeSubtotalEur > 0 || demoShippingEur > 0) && (
+          <div className="flex items-center justify-between gap-4 border-t border-[#EEF2EC] pt-3">
+            <span className="font-semibold text-[#172B29]">
+              {lang === AppLanguage.EN ? 'Total one-time amount' : 'Gesamtbetrag einmalig'}
+            </span>
+            <span className="tabular-nums font-display text-2xl font-bold text-[#124C48]">
+              {formatEur(oneTimeTotalWithShippingEur)}
+            </span>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between gap-4 border-t border-[#EEF2EC] pt-3">
+          <span className="font-semibold text-[#172B29]">
+            {lang === AppLanguage.EN ? 'Recurring monthly costs' : 'Monatlich wiederkehrende Kosten'}
+          </span>
+          <span className="tabular-nums font-display text-2xl font-bold text-[#124C48]">
+            {formatEur(monthlySubtotalEur)}
+            {lang === AppLanguage.EN ? '/month' : '/Monat'}
+          </span>
+        </div>
       </section>
 
       <div className="flex flex-col gap-3 sm:flex-row">

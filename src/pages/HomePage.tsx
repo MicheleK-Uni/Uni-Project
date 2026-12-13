@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
-  ExternalLink,
   Heart,
   MapPin,
   Search,
@@ -266,14 +265,6 @@ export function HomePage() {
           {WelcomeMateCatalog.starterProducts.map((product) => {
             const isFavorite = uiState.favoriteProductIds.includes(product.id);
             const inBasketQty = uiState.basketQuantities[product.id] ?? 0;
-            const externalAction =
-              product.primaryExternalAction ??
-              (product.externalProviders && product.externalProviders.length > 0
-                ? {
-                    url: product.externalProviders[0].url,
-                    label: product.externalProviders[0].ctaLabel,
-                  }
-                : null);
 
             return (
               <article
@@ -283,12 +274,19 @@ export function HomePage() {
                 <div>
                   {product.imageUrl ? (
                     <div className="relative h-36 w-full overflow-hidden border-b border-[#EEF2EC] bg-[#EEF2EC]">
-                      <ResilientImage
-                        src={product.imageUrl}
-                        alt={getLocalizedText(product.title, lang)}
-                        className="h-full w-full object-cover"
-                        fallbackTitle={getLocalizedText(product.title, lang)}
-                      />
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/product/${product.id}`)}
+                        className="block h-full w-full text-left"
+                        aria-label={getLocalizedText(product.title, lang)}
+                      >
+                        <ResilientImage
+                          src={product.imageUrl}
+                          alt={getLocalizedText(product.title, lang)}
+                          className="h-full w-full object-cover"
+                          fallbackTitle={getLocalizedText(product.title, lang)}
+                        />
+                      </button>
                       <button
                         type="button"
                         onClick={() => toggleFavorite(product.id)}
@@ -337,46 +335,41 @@ export function HomePage() {
                     </button>
 
                     <p className="mt-1 truncate text-xs text-[#475E5B]">
-                      {getLocalizedText(product.paymentTypeLabel, lang)}
+                      {product.billingFrequency === 'monthly'
+                        ? lang === AppLanguage.EN
+                          ? 'Monthly subscription'
+                          : 'Monatsabonnement'
+                        : lang === AppLanguage.EN
+                          ? 'One-time purchase'
+                          : 'Einmalkauf'}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2 border-t border-[#EEF2EC] px-4 py-3">
-                  <span className="tabular-nums text-sm font-bold text-[#124C48]">
-                    {formatEur(product.priceEur)}
-                    {product.billingFrequency === 'monthly'
-                      ? lang === AppLanguage.EN
-                        ? ' / mo'
-                        : ' / Monat'
-                      : ''}
-                  </span>
-                  {product.isAddableToBasket ? (
-                    <button
-                      type="button"
-                      onClick={() => addToBasket(product.id)}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
-                    >
-                      <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>
-                        {inBasketQty > 0
-                          ? `${getLocalizedText(UiCopy.addedToBasketCta, lang)} (${inBasketQty})`
-                          : getLocalizedText(UiCopy.addToBasketCta, lang)}
-                      </span>
-                    </button>
-                  ) : (
-                    externalAction && (
-                      <a
-                        href={externalAction.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39]"
-                      >
-                        <span>{getLocalizedText(externalAction.label, lang)}</span>
-                        <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      </a>
-                    )
-                  )}
+                  <div>
+                    <span className="tabular-nums text-sm font-bold text-[#124C48]">
+                      {formatEur(product.priceEur)}
+                      {product.billingFrequency === 'monthly'
+                        ? lang === AppLanguage.EN
+                          ? '/month'
+                          : '/Monat'
+                        : ''}
+                    </span>
+                    {inBasketQty > 0 && (
+                      <p className="tabular-nums text-[11px] font-medium text-[#39847B]">
+                        {lang === AppLanguage.EN ? `In basket: ${inBasketQty}` : `Im Warenkorb: ${inBasketQty}`}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addToBasket(product.id)}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
+                  >
+                    <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{getLocalizedText(UiCopy.addToBasketCta, lang)}</span>
+                  </button>
                 </div>
               </article>
             );

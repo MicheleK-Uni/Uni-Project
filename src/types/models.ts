@@ -37,15 +37,9 @@ export type ProductKind =
   | 'physical_product'
   | 'product_bundle'
   | 'monthly_subscription'
-  | 'external_service';
+  | 'service';
 
 export type BillingFrequency = 'one_time' | 'monthly';
-
-export interface ProductExternalProvider {
-  name: string;
-  url: string;
-  ctaLabel: LocalizedText;
-}
 
 export interface StarterProduct {
   id: string;
@@ -54,6 +48,7 @@ export interface StarterProduct {
   priceEur: number;
   billingFrequency: BillingFrequency;
   productKind: ProductKind;
+  requiresShipping: boolean;
   paymentTypeLabel: LocalizedText;
   illustrativeSeller: LocalizedText;
   summary: LocalizedText;
@@ -62,13 +57,7 @@ export interface StarterProduct {
   imageUrl?: string;
   includedItems?: LocalizedText[];
   targetAudience?: LocalizedText[];
-  externalProviders?: ProductExternalProvider[];
-  primaryExternalAction?: {
-    url: string;
-    label: LocalizedText;
-  };
   disclaimer?: LocalizedText;
-  isAddableToBasket: boolean;
 }
 
 export interface JourneyChecklistPreviewItem {
@@ -105,7 +94,7 @@ export function getProductKindLabel(kind: ProductKind, language: AppLanguage): s
       return language === AppLanguage.EN ? 'Product bundle' : 'Produktpaket';
     case 'monthly_subscription':
       return language === AppLanguage.EN ? 'Monthly subscription' : 'Monatsabonnement';
-    case 'external_service':
-      return language === AppLanguage.EN ? 'External service' : 'Externer Dienst';
+    case 'service':
+      return language === AppLanguage.EN ? 'Service' : 'Serviceleistung';
   }
 }

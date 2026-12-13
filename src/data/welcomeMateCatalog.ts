@@ -196,10 +196,11 @@ export const WelcomeMateCatalog = {
       priceEur: 49.0,
       billingFrequency: 'one_time',
       productKind: 'physical_product',
-      paymentTypeLabel: { en: 'One-time price', de: 'Einmalpreis' },
+      requiresShipping: true,
+      paymentTypeLabel: { en: 'One-time purchase', de: 'Einmalkauf' },
       illustrativeSeller: {
-        en: 'WelcomeMate Sample Catalog',
-        de: 'WelcomeMate Beispielsortiment',
+        en: 'WelcomeMate Marketplace',
+        de: 'WelcomeMate Marktplatz',
       },
       summary: {
         en: 'Starter bundle featuring fitted sheet, duvet cover and pillowcase for single beds.',
@@ -212,7 +213,6 @@ export const WelcomeMateCatalog = {
       ],
       relatedGuideId: 'housing',
       badge: { en: 'Home Basics', de: 'Wohnen-Basics' },
-      isAddableToBasket: true,
     },
     {
       id: 'power-adapter-kit',
@@ -224,10 +224,11 @@ export const WelcomeMateCatalog = {
       priceEur: 19.5,
       billingFrequency: 'one_time',
       productKind: 'physical_product',
-      paymentTypeLabel: { en: 'One-time price', de: 'Einmalpreis' },
+      requiresShipping: true,
+      paymentTypeLabel: { en: 'One-time purchase', de: 'Einmalkauf' },
       illustrativeSeller: {
-        en: 'WelcomeMate Sample Catalog',
-        de: 'WelcomeMate Beispielsortiment',
+        en: 'WelcomeMate Marketplace',
+        de: 'WelcomeMate Marktplatz',
       },
       summary: {
         en: 'German socket starter kit to connect international laptops and chargers safely.',
@@ -239,7 +240,6 @@ export const WelcomeMateCatalog = {
       ],
       relatedGuideId: 'utilities',
       badge: { en: 'Arrival Essential', de: 'Ankunfts-Basis' },
-      isAddableToBasket: true,
     },
     {
       id: 'admin-organizer',
@@ -251,10 +251,11 @@ export const WelcomeMateCatalog = {
       priceEur: 12.9,
       billingFrequency: 'one_time',
       productKind: 'physical_product',
-      paymentTypeLabel: { en: 'One-time price', de: 'Einmalpreis' },
+      requiresShipping: true,
+      paymentTypeLabel: { en: 'One-time purchase', de: 'Einmalkauf' },
       illustrativeSeller: {
-        en: 'WelcomeMate Sample Catalog',
-        de: 'WelcomeMate Beispielsortiment',
+        en: 'WelcomeMate Marketplace',
+        de: 'WelcomeMate Marktplatz',
       },
       summary: {
         en: 'Tabbed folder designed to keep lease contracts, Wohnungsgeberbestätigung, passport copies and registration letters neat.',
@@ -266,7 +267,6 @@ export const WelcomeMateCatalog = {
       ],
       relatedGuideId: 'documents',
       badge: { en: 'Paperwork', de: 'Dokumente' },
-      isAddableToBasket: true,
     },
     {
       id: 'worms-rain-kit',
@@ -278,10 +278,11 @@ export const WelcomeMateCatalog = {
       priceEur: 58.0,
       billingFrequency: 'one_time',
       productKind: 'physical_product',
-      paymentTypeLabel: { en: 'One-time price', de: 'Einmalpreis' },
+      requiresShipping: true,
+      paymentTypeLabel: { en: 'One-time purchase', de: 'Einmalkauf' },
       illustrativeSeller: {
-        en: 'WelcomeMate Sample Catalog',
-        de: 'WelcomeMate Beispielsortiment',
+        en: 'WelcomeMate Marketplace',
+        de: 'WelcomeMate Marktplatz',
       },
       summary: {
         en: 'Everyday commuting starter bundle for walking and cycling around Worms.',
@@ -293,7 +294,6 @@ export const WelcomeMateCatalog = {
       ],
       relatedGuideId: 'transport',
       badge: { en: 'Worms Mobility', de: 'Worms-Mobilität' },
-      isAddableToBasket: true,
     },
     {
       id: 'starter-furniture-package',
@@ -305,10 +305,11 @@ export const WelcomeMateCatalog = {
       priceEur: 500.0,
       billingFrequency: 'one_time',
       productKind: 'product_bundle',
-      paymentTypeLabel: { en: 'One-time estimated cost', de: 'Geschätzte Einmalkosten' },
+      requiresShipping: true,
+      paymentTypeLabel: { en: 'One-time purchase', de: 'Einmalkauf' },
       illustrativeSeller: {
-        en: 'Estimated WelcomeMate Package Budget',
-        de: 'Geschätztes WelcomeMate-Paketbudget',
+        en: 'WelcomeMate Marketplace',
+        de: 'WelcomeMate Marktplatz',
       },
       summary: {
         en: 'Get your first apartment ready with an affordable furniture package containing the essential items needed to start your new life in Germany.',
@@ -325,30 +326,12 @@ export const WelcomeMateCatalog = {
         { en: 'International professionals', de: 'Internationale Fachkräfte' },
         { en: 'Relocating families', de: 'Zuziehende Familien' },
       ],
-      externalProviders: [
-        {
-          name: 'IKEA',
-          url: 'https://www.ikea.com/de/de/',
-          ctaLabel: { en: 'Explore furniture options', de: 'Möbelangebote entdecken' },
-        },
-        {
-          name: 'POCO',
-          url: 'https://www.poco.de/',
-          ctaLabel: { en: 'View provider', de: 'Anbieter ansehen' },
-        },
-        {
-          name: 'Kleinanzeigen',
-          url: 'https://www.kleinanzeigen.de/',
-          ctaLabel: { en: 'Explore furniture options', de: 'Gebrauchte Möbel entdecken' },
-        },
-      ],
       disclaimer: {
-        en: 'EUR 500.00 is an illustrative WelcomeMate package price, not a verified offer from IKEA, POCO or Kleinanzeigen.',
-        de: '500,00 EUR ist ein illustrativer WelcomeMate-Paketpreis und kein bestätigtes Angebot von IKEA, POCO oder Kleinanzeigen.',
+        en: 'EUR 500.00 is an illustrative one-time package estimate in the WelcomeMate shop.',
+        de: '500,00 EUR ist ein illustrativer Einmal-Schätzwert im WelcomeMate-Shop.',
       },
       relatedGuideId: 'housing',
-      badge: { en: 'One-time estimate', de: 'Einmal-Schätzwert' },
-      isAddableToBasket: true,
+      badge: { en: 'One-time bundle', de: 'Einmal-Paket' },
     },
     {
       id: 'complete-connectivity-package',
@@ -360,10 +343,11 @@ export const WelcomeMateCatalog = {
       priceEur: 100.0,
       billingFrequency: 'monthly',
       productKind: 'monthly_subscription',
-      paymentTypeLabel: { en: 'Estimated monthly budget', de: 'Geschätztes Monatsbudget' },
+      requiresShipping: false,
+      paymentTypeLabel: { en: 'Monthly subscription', de: 'Monatsabonnement' },
       illustrativeSeller: {
-        en: 'External Telecom Providers',
-        de: 'Externe Telekommunikationsanbieter',
+        en: 'WelcomeMate Marketplace',
+        de: 'WelcomeMate Marktplatz',
       },
       summary: {
         en: 'Stay connected from your first day in Germany with a comprehensive connectivity package covering home internet, landline telephone and unlimited mobile data.',
@@ -377,34 +361,12 @@ export const WelcomeMateCatalog = {
         { en: 'Mobile phone plan', de: 'Mobilfunktarif' },
         { en: 'Unlimited mobile data', de: 'Unbegrenztes mobiles Datenvolumen' },
       ],
-      externalProviders: [
-        {
-          name: 'Telekom MagentaEINS',
-          url: 'https://www.telekom.de/shop/optionen/mobilfunk-optionen/magenta-eins-vertragsvorteil',
-          ctaLabel: { en: 'Explore provider plans', de: 'Anbietertarife ansehen' },
-        },
-        {
-          name: 'Vodafone Kombi',
-          url: 'https://www.vodafone.de/privat/vodafonekombi.html',
-          ctaLabel: { en: 'Compare connectivity options', de: 'Kombi-Optionen vergleichen' },
-        },
-        {
-          name: 'O2',
-          url: 'https://www.o2online.de/',
-          ctaLabel: { en: 'Explore provider plans', de: 'Anbietertarife ansehen' },
-        },
-      ],
-      primaryExternalAction: {
-        url: 'https://www.telekom.de/shop/optionen/mobilfunk-optionen/magenta-eins-vertragsvorteil',
-        label: { en: 'Compare connectivity options', de: 'Kombi-Optionen vergleichen' },
-      },
       disclaimer: {
-        en: 'EUR 100.00 per month is an estimated monthly package budget. Actual prices, unlimited data availability and contract conditions depend on the provider and selected tariff.',
-        de: '100,00 EUR pro Monat ist ein geschätztes Monatsbudget. Tatsächliche Preise, unbegrenzte Datenoptionen und Vertragslaufzeiten hängen vom Anbieter und Tarif ab.',
+        en: 'EUR 100.00 per month is an illustrative monthly subscription estimate. No physical shipping charges apply and no real subscription contract is activated.',
+        de: '100,00 EUR pro Monat ist ein illustrativer Monatsbetrag. Es fallen keine Versandkosten an und es wird kein echter Vertrag abgeschlossen.',
       },
       relatedGuideId: 'utilities',
-      badge: { en: 'Monthly estimate', de: 'Monatsbudget' },
-      isAddableToBasket: false,
+      badge: { en: 'Monthly plan', de: 'Monatsabo' },
     },
     {
       id: 'translation-interpreting-service',
@@ -415,11 +377,12 @@ export const WelcomeMateCatalog = {
       categoryLabel: { en: 'Documents & Administration', de: 'Dokumente & Behörden' },
       priceEur: 100.0,
       billingFrequency: 'one_time',
-      productKind: 'external_service',
-      paymentTypeLabel: { en: 'Estimated service cost', de: 'Geschätzte Servicekosten' },
+      productKind: 'service',
+      requiresShipping: false,
+      paymentTypeLabel: { en: 'One-time service', de: 'Einmalige Serviceleistung' },
       illustrativeSeller: {
-        en: 'Official German Directory',
-        de: 'Offizielles deutsches Verzeichnis',
+        en: 'WelcomeMate Marketplace',
+        de: 'WelcomeMate Marktplatz',
       },
       summary: {
         en: 'Get professional language assistance for official documents, administrative appointments and everyday communication in Germany.',
@@ -432,30 +395,12 @@ export const WelcomeMateCatalog = {
         { en: 'Interpreting for administrative appointments', de: 'Dolmetschen bei Behördenterminen' },
         { en: 'Language assistance', de: 'Sprachunterstützung' },
       ],
-      externalProviders: [
-        {
-          name: 'Justiz-Übersetzerverzeichnis',
-          url: 'https://www.justiz-uebersetzer.de/Recherche/',
-          ctaLabel: {
-            en: 'Find a translator or interpreter',
-            de: 'Übersetzer oder Dolmetscher finden',
-          },
-        },
-      ],
-      primaryExternalAction: {
-        url: 'https://www.justiz-uebersetzer.de/Recherche/',
-        label: {
-          en: 'Find a translator or interpreter',
-          de: 'Übersetzer oder Dolmetscher finden',
-        },
-      },
       disclaimer: {
-        en: 'Final cost depends on the language, document type, certification requirements and duration of the service.',
-        de: 'Die endgültigen Kosten hängen von Sprache, Dokumentart, Beglaubigungsbedarf und Dauer der Leistung ab.',
+        en: 'EUR 100.00 is an illustrative one-time service estimate. Actual fees depend on language, document type and scope, and no physical shipping charges apply.',
+        de: '100,00 EUR ist ein illustrativer Schätzwert für eine Serviceleistung. Es fallen keine physischen Versandkosten an.',
       },
       relatedGuideId: 'documents',
-      badge: { en: 'Official Directory', de: 'Offizielles Verzeichnis' },
-      isAddableToBasket: false,
+      badge: { en: 'Language Service', de: 'Sprachservice' },
     },
     {
       id: 'deutschlandticket',
@@ -467,13 +412,14 @@ export const WelcomeMateCatalog = {
       priceEur: 66.8,
       billingFrequency: 'monthly',
       productKind: 'monthly_subscription',
+      requiresShipping: false,
       paymentTypeLabel: {
-        en: 'Monthly subscription from Jan 1, 2027 (EUR 63.00 until Dec 31, 2026)',
-        de: 'Monatsabo ab 1. Jan. 2027 (63,00 EUR bis 31. Dez. 2026)',
+        en: 'Monthly subscription (EUR 66.80/month from Jan 1, 2027; EUR 63.00 until Dec 31, 2026)',
+        de: 'Monatsabo (66,80 EUR/Monat ab 1. Jan. 2027; 63,00 EUR bis 31. Dez. 2026)',
       },
       illustrativeSeller: {
-        en: 'Official provider: Deutsche Bahn',
-        de: 'Offizieller Anbieter: Deutsche Bahn',
+        en: 'WelcomeMate Marketplace',
+        de: 'WelcomeMate Marktplatz',
       },
       summary: {
         en: 'Explore Germany using local and regional public transport with one monthly subscription.',
@@ -488,24 +434,12 @@ export const WelcomeMateCatalog = {
         { en: 'Eligible regional trains', de: 'Berechtigte Regionalzüge (RB, RE)' },
         { en: 'Travel across participating transport networks', de: 'Fahrten durch teilnehmende Verkehrsverbünde' },
       ],
-      externalProviders: [
-        {
-          name: 'Deutsche Bahn',
-          url: 'https://www.bahn.de/angebot/regio/deutschland-ticket',
-          ctaLabel: { en: 'Get Deutschlandticket', de: 'Deutschlandticket buchen' },
-        },
-      ],
-      primaryExternalAction: {
-        url: 'https://www.bahn.de/angebot/regio/deutschland-ticket',
-        label: { en: 'Get Deutschlandticket', de: 'Deutschlandticket buchen' },
-      },
       disclaimer: {
-        en: 'Effective January 1, 2027: EUR 66.80 per month (EUR 63.00 per month until December 31, 2026). Generally not valid on ICE, IC and EC long-distance trains. Subscriptions are purchased directly via Deutsche Bahn.',
-        de: 'Ab 1. Januar 2027: 66,80 EUR pro Monat (bis 31. Dezember 2026: 63,00 EUR pro Monat). Grundsätzlich nicht gültig in ICE-, IC- und EC-Fernzügen. Der Abschluss erfolgt direkt bei der Deutschen Bahn.',
+        en: 'Effective January 1, 2027: EUR 66.80 per month (EUR 63.00 per month until December 31, 2026). Generally not valid on ICE, IC and EC long-distance trains. No shipping charges apply and no real subscription is activated.',
+        de: 'Ab 1. Januar 2027: 66,80 EUR pro Monat (bis 31. Dezember 2026: 63,00 EUR pro Monat). Grundsätzlich nicht gültig in ICE-, IC- und EC-Fernzügen. Es fallen keine Versandkosten an und es wird kein echtes Abo aktiviert.',
       },
       relatedGuideId: 'transport',
-      badge: { en: 'Official DB Link', de: 'Offizieller DB-Link' },
-      isAddableToBasket: false,
+      badge: { en: 'Monthly subscription', de: 'Monatsabo' },
     },
   ] satisfies StarterProduct[],
 

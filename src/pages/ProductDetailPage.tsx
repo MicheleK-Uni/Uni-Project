@@ -1,7 +1,6 @@
 import {
   ArrowLeft,
   CheckCircle2,
-  ExternalLink,
   Heart,
   ShoppingCart,
   Users,
@@ -87,14 +86,24 @@ export function ProductDetailPage() {
               {formatEur(product.priceEur)}
               {product.billingFrequency === 'monthly'
                 ? lang === AppLanguage.EN
-                  ? ' / month'
-                  : ' / Monat'
+                  ? '/month'
+                  : '/Monat'
                 : ''}
             </p>
             <span className="text-xs font-semibold text-[#39847B]">
               · {getLocalizedText(product.paymentTypeLabel, lang)}
             </span>
           </div>
+
+          <p className="mt-2 text-xs font-medium text-[#475E5B]">
+            {product.requiresShipping
+              ? lang === AppLanguage.EN
+                ? 'Physical delivery: standard demo shipping applies at checkout.'
+                : 'Physische Lieferung: Im Checkout fallen Demo-Versandkosten an.'
+              : lang === AppLanguage.EN
+                ? 'Digital service or subscription: no physical shipping charges apply.'
+                : 'Service oder digitales Abo: Es fallen keine Versandkosten an.'}
+          </p>
 
           <p className="mt-3 text-sm leading-relaxed text-[#172B29] sm:text-base">
             {getLocalizedText(product.summary, lang)}
@@ -142,34 +151,16 @@ export function ProductDetailPage() {
         </section>
       )}
 
-      {product.externalProviders && product.externalProviders.length > 0 && (
-        <section className="rounded-3xl border border-[#D0DDD9] bg-white p-6 space-y-4">
-          <h2 className="font-display text-lg font-semibold text-[#172B29]">
-            {lang === AppLanguage.EN
-              ? 'Official External Providers and Directories'
-              : 'Externe Anbieter und offizielle Verzeichnisse'}
-          </h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {product.externalProviders.map((provider) => (
-              <a
-                key={provider.name}
-                href={provider.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 rounded-2xl border border-[#124C48] bg-[#F7F8F4] px-4 py-3 text-sm font-semibold text-[#124C48] transition-colors hover:bg-[#E7EFEA]"
-              >
-                <span>
-                  {provider.name} · {getLocalizedText(provider.ctaLabel, lang)}
-                </span>
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
-
       {product.disclaimer && (
         <InfoNoticeBanner text={getLocalizedText(product.disclaimer, lang)} />
+      )}
+
+      {qty > 0 && (
+        <p className="tabular-nums text-sm font-semibold text-[#124C48]">
+          {lang === AppLanguage.EN
+            ? `Currently in your basket: ${qty}`
+            : `Aktuell in deinem Warenkorb: ${qty}`}
+        </p>
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row">
@@ -181,32 +172,14 @@ export function ProductDetailPage() {
           {lang === AppLanguage.EN ? 'Open Related Guide' : 'Zugehörigen Ratgeber öffnen'}
         </button>
 
-        {product.isAddableToBasket ? (
-          <button
-            type="button"
-            onClick={() => addToBasket(product.id)}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#124C48] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
-          >
-            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-            <span>
-              {qty > 0
-                ? `${getLocalizedText(UiCopy.addedToBasketCta, lang)} (${qty})`
-                : getLocalizedText(UiCopy.addToBasketCta, lang)}
-            </span>
-          </button>
-        ) : (
-          product.primaryExternalAction && (
-            <a
-              href={product.primaryExternalAction.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#124C48] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
-            >
-              <span>{getLocalizedText(product.primaryExternalAction.label, lang)}</span>
-              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
-          )
-        )}
+        <button
+          type="button"
+          onClick={() => addToBasket(product.id)}
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#124C48] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
+        >
+          <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+          <span>{getLocalizedText(UiCopy.addToBasketCta, lang)}</span>
+        </button>
       </div>
 
       {totalBasketItems > 0 && (

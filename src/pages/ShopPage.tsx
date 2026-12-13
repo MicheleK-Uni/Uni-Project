@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
-  ExternalLink,
   Heart,
   ShoppingCart,
 } from 'lucide-react';
@@ -17,10 +16,9 @@ import {
   formatEur,
   getLocalizedText,
   getProductKindLabel,
-  type ProductKind,
 } from '../types/models';
 
-type ShopFilter = 'all' | 'basket' | 'external';
+type ShopFilter = 'all' | 'one_time' | 'monthly';
 
 export function ShopPage() {
   const { uiState, totalBasketItems, addToBasket, toggleFavorite } = useWelcomeMate();
@@ -29,13 +27,11 @@ export function ShopPage() {
   const [filter, setFilter] = useState<ShopFilter>('all');
 
   const filteredProducts = useMemo(() => {
-    if (filter === 'basket') {
-      return WelcomeMateCatalog.starterProducts.filter((p) => p.isAddableToBasket);
+    if (filter === 'one_time') {
+      return WelcomeMateCatalog.starterProducts.filter((p) => p.billingFrequency === 'one_time');
     }
-    if (filter === 'external') {
-      return WelcomeMateCatalog.starterProducts.filter(
-        (p) => !p.isAddableToBasket || (p.externalProviders && p.externalProviders.length > 0),
-      );
+    if (filter === 'monthly') {
+      return WelcomeMateCatalog.starterProducts.filter((p) => p.billingFrequency === 'monthly');
     }
     return WelcomeMateCatalog.starterProducts;
   }, [filter]);
@@ -49,22 +45,20 @@ export function ShopPage() {
           : `Alle Angebote (${WelcomeMateCatalog.starterProducts.length})`,
     },
     {
-      id: 'basket',
+      id: 'one_time',
       label:
         lang === AppLanguage.EN
-          ? 'Starter essentials and bundles'
-          : 'Starter-Artikel und Pakete',
+          ? 'One-time purchases and services'
+          : 'Einmalkäufe und Services',
     },
     {
-      id: 'external',
+      id: 'monthly',
       label:
         lang === AppLanguage.EN
-          ? 'Provider plans and external services'
-          : 'Anbietertarife und externe Services',
+          ? 'Monthly subscriptions'
+          : 'Monatsabonnements',
     },
   ];
-
-  const getProductKindNote = (kind: ProductKind) => getProductKindLabel(kind, lang);
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -82,8 +76,8 @@ export function ShopPage() {
         title={lang === AppLanguage.EN ? 'Starter Shop and Services' : 'Starter-Shop und Services'}
         description={
           lang === AppLanguage.EN
-            ? 'Browse physical starter essentials, furniture orientation, monthly connectivity options, translation directories and the Deutschlandticket. WelcomeMate starter items can be added to your demonstration basket, while external subscriptions and services link directly to official providers.'
-            : 'Entdecke physische Starter-Artikel, Möbel-Orientierung, monatliche Konnektivitätsoptionen, Übersetzungsverzeichnisse und das Deutschlandticket. WelcomeMate-Artikel lassen sich in den Demo-Warenkorb legen, während externe Abos und Dienste direkt zu den jeweiligen Anbietern verlinken.'
+            ? 'Browse physical starter essentials, furniture bundles, arrival services and monthly subscriptions in one unified marketplace. Add any item directly to your basket, with one-time purchases and recurring monthly subscriptions calculated separately.'
+            : 'Entdecke physische Starter-Artikel, Möbelpakete, Ankunftsservices und Monatsabonnements in einem einheitlichen Marktplatz. Lege jedes Angebot direkt in deinen Warenkorb; Einmalkäufe und monatliche Abonnements werden getrennt berechnet.'
         }
       />
 
@@ -125,6 +119,7 @@ export function ShopPage() {
                     type="button"
                     onClick={() => navigate(`/product/${product.id}`)}
                     className="relative h-48 w-full shrink-0 overflow-hidden bg-[#EEF2EC] md:h-auto md:w-64"
+                    aria-label={getLocalizedText(product.title, lang)}
                   >
                     <ResilientImage
                       src={product.imageUrl}
@@ -148,7 +143,7 @@ export function ShopPage() {
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <p className="text-xs font-semibold text-[#39847B]">
-                        {getProductKindNote(product.productKind)} ·{' '}
+                        {getProductKindLabel(product.productKind, lang)} ·{' '}
                         {getLocalizedText(product.categoryLabel, lang)}
                       </p>
                       <button
@@ -175,8 +170,8 @@ export function ShopPage() {
                         {formatEur(product.priceEur)}
                         {product.billingFrequency === 'monthly'
                           ? lang === AppLanguage.EN
-                            ? ' / month'
-                            : ' / Monat'
+                            ? '/month'
+                            : '/Monat'
                           : ''}
                       </span>
                       <span className="text-xs font-medium text-[#475E5B]">
@@ -221,45 +216,30 @@ export function ShopPage() {
                     )}
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#EEF2EC] pt-4">
-                    {product.isAddableToBasket && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF2EC] pt-4">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <button
                         type="button"
                         onClick={() => addToBasket(product.id)}
                         className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#124C48] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
                       >
                         <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>
-                          {qty > 0 ? `+1 (${qty})` : getLocalizedText(UiCopy.addToBasketCta, lang)}
-                        </span>
+                        <span>{getLocalizedText(UiCopy.addToBasketCta, lang)}</span>
                       </button>
-                    )}
 
-                    {product.externalProviders?.map((provider, idx) => (
-                      <a
-                        key={provider.name}
-                        href={provider.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-                          !product.isAddableToBasket && idx === 0
-                            ? 'bg-[#124C48] text-white hover:bg-[#0e3c39]'
-                            : 'border border-[#124C48] bg-white text-[#124C48] hover:bg-[#E7EFEA]'
-                        }`}
-                      >
-                        <span>
-                          {getLocalizedText(provider.ctaLabel, lang)} ({provider.name})
+                      {qty > 0 && (
+                        <span className="tabular-nums text-xs font-semibold text-[#39847B]">
+                          {lang === AppLanguage.EN ? `In basket: ${qty}` : `Im Warenkorb: ${qty}`}
                         </span>
-                        <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      </a>
-                    ))}
+                      )}
+                    </div>
 
                     <button
                       type="button"
                       onClick={() => navigate(`/product/${product.id}`)}
-                      className="inline-flex min-h-[42px] items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold text-[#124C48] hover:bg-[#E7EFEA] whitespace-nowrap"
+                      className="inline-flex min-h-[42px] items-center gap-1 rounded-xl border border-[#D0DDD9] px-3.5 py-2 text-xs font-semibold text-[#124C48] transition-colors hover:bg-[#E7EFEA] whitespace-nowrap"
                     >
-                      <span>{lang === AppLanguage.EN ? 'Details' : 'Details'}</span>
+                      <span>{lang === AppLanguage.EN ? 'View details' : 'Details ansehen'}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
