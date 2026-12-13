@@ -10,13 +10,9 @@ export const UiCopy = {
     en: 'Your new life in Germany, made easier.',
     de: 'Dein neuer Start in Deutschland, einfacher gemacht.',
   },
-  prototypeBadge: {
-    en: 'Academic Prototype · Pilot City: Worms',
-    de: 'Akademischer Prototyp · Pilotstadt: Worms',
-  },
-  prototypeNoticeBanner: {
-    en: "Independent Master's E-Commerce prototype. Prices, sellers & checkout are illustrative; external services are clearly marked.",
-    de: 'Unabhängiger Master-E-Commerce-Prototyp. Preise, Händler & Checkout sind illustrativ; externe Dienste werden klar gekennzeichnet.',
+  citySubtitle: {
+    en: 'Newcomer Orientation · Worms, Germany',
+    de: 'Newcomer-Orientierung · Worms, Deutschland',
   },
 
   // Navigation & Top Actions
@@ -36,7 +32,7 @@ export const UiCopy = {
     de: 'Für wen WelcomeMate gemacht ist',
   },
   sectionWhoWeServeSubtitle: {
-    en: 'Select your profile to personalize your prototype journey preview',
+    en: 'Select your profile to personalize your arrival checklist preview',
     de: 'Wähle dein Profil für eine passende Vorschau deiner Checkliste',
   },
   profileSelectedBadge: {
@@ -49,28 +45,28 @@ export const UiCopy = {
     de: 'Ratgeber-Kategorien',
   },
   sectionGuideCategoriesSubtitle: {
-    en: 'Eight core topics covering arrival, administration, and everyday life',
+    en: 'Eight core topics covering arrival, administration and everyday life',
     de: 'Acht zentrale Themen rund um Ankunft, Behörden und Alltag',
   },
   viewAllGuides: { en: 'All Guides', de: 'Alle Ratgeber' },
 
   sectionWormsSpotlightTitle: {
-    en: 'Pilot City: Worms, Germany',
-    de: 'Pilotstadt: Worms, Deutschland',
+    en: 'Worms, Germany',
+    de: 'Worms, Deutschland',
   },
   sectionWormsSpotlightBody: {
-    en: 'Positioned along the Rhine with a compact university town feel, Worms serves as our academic pilot city for testing localized newcomer orientation.',
-    de: 'Am Rhein gelegen und kompakt strukturiert, dient Worms als akademische Pilotstadt für lokale Orientierungshilfen.',
+    en: 'Positioned along the Rhine with a compact university town feel, Worms offers short daily distances and direct regional rail links for students, professionals and families.',
+    de: 'Am Rhein gelegen und kompakt strukturiert, bietet Worms kurze Alltagswege und direkte Regionalverbindungen für Studierende, Fachkräfte und Familien.',
   },
   exploreWormsCta: { en: 'Explore Worms Hub', de: 'Worms entdecken' },
 
   sectionFeaturedShopTitle: {
-    en: 'Illustrative Starter Essentials',
-    de: 'Illustrative Starter-Artikel',
+    en: 'Starter Essentials & Packages',
+    de: 'Starter-Artikel & Pakete',
   },
   sectionFeaturedShopSubtitle: {
-    en: 'Sample curated products for arrival setup · No real transactions',
-    de: 'Beispielhafte Erstausstattung für den Start · Keine echten Käufe',
+    en: 'Curated essentials, service packages and direct links to external providers',
+    de: 'Ausgewählte Erstausstattung, Servicepakete und direkte Anbieterlinks',
   },
   viewShopCta: { en: 'Open Shop', de: 'Zum Shop' },
   addToBasketCta: { en: 'Add to Basket', de: 'In den Korb' },
@@ -81,37 +77,29 @@ export const UiCopy = {
     de: 'Vorschau: Meine Ankunfts-Checkliste',
   },
   sectionJourneyTeaserBody: {
-    en: 'Track prototype onboarding milestones saved locally on your device.',
-    de: 'Verfolge erste Orientierungsschritte lokal auf deinem Gerät gespeichert.',
+    en: 'Track your arrival milestones locally in your browser.',
+    de: 'Verfolge deine Ankunftsschritte lokal gespeichert in deinem Browser.',
   },
   openJourneyCta: { en: 'Open My Journey', de: 'Zur Checkliste' },
 
-  footerAcademicHeader: {
-    en: "Independent Academic Master's Prototype",
-    de: 'Unabhängiger akademischer Master-Prototyp',
+  footerHeader: {
+    en: 'WelcomeMate Germany · Worms Guide & Starter Hub',
+    de: 'WelcomeMate Deutschland · Worms-Ratgeber & Starter-Hub',
   },
-  footerAcademicDetails: {
-    en: 'WelcomeMate Germany is a university e-commerce research prototype. No official legal advice, real merchant fulfillment, or sensitive data collection takes place. External services are clearly labeled when referenced.',
-    de: 'WelcomeMate Deutschland ist ein Hochschul-Forschungsprototyp. Es erfolgt keine offizielle Rechtsberatung, kein echter Warenverkauf und keine Erhebung sensibler Daten. Externe Dienste werden eindeutig markiert.',
+  footerDetails: {
+    en: 'Practical newcomer orientation, local Worms guides, curated starter packages and verified links to official municipal, university and public transport portals.',
+    de: 'Praxisnahe Orientierung für Neuankömmlinge, lokale Worms-Ratgeber, ausgewählte Starter-Pakete sowie direkte Links zu Behörden-, Hochschul- und Nahverkehrsportalen.',
   },
   aboutSupportCta: {
-    en: 'About, FAQ & Support',
-    de: 'Über uns, FAQ & Support',
+    en: 'FAQ, Support & About',
+    de: 'FAQ, Support & Über uns',
   },
   openBasketCta: { en: 'View Basket', de: 'Warenkorb ansehen' },
 
-  // Temporary Page Labels
-  tempPhaseBadge: {
-    en: 'Milestone 1 Shell · Detailed Content Planned Next',
-    de: 'Meilenstein 1 · Detailinhalte folgen im nächsten Schritt',
-  },
-  externalServiceDisclaimer: {
-    en: 'External service notice: Any future links to municipal portals, Deutsche Bahn, banks, or insurers will be clearly marked as external third-party services.',
-    de: 'Hinweis zu externen Diensten: Zukünftige Verweise auf Behördenportale, Deutsche Bahn, Banken oder Versicherer werden klar als externe Dienste markiert.',
-  },
-  illustrativeProductNotice: {
-    en: 'Academic notice: Product prices, sellers, and stock statuses shown here are illustrative placeholders for prototype evaluation only.',
-    de: 'Akademischer Hinweis: Preise, Anbieter und Verfügbarkeiten sind rein illustrative Platzhalter für diesen Prototyp.',
+  // Shared Labels
+  externalServiceSummary: {
+    en: 'Links marked with an external link icon open official municipal, university, transport or provider websites in a new tab.',
+    de: 'Links mit dem Symbol für externe Links öffnen offizielle Behörden-, Hochschul-, Verkehrs- oder Anbieterseiten in einem neuen Tab.',
   },
   backLabel: { en: 'Back', de: 'Zurück' },
 } satisfies Record<string, LocalizedText>;

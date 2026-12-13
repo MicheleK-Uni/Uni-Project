@@ -1,16 +1,20 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, CheckCircle2, Heart, MapPin, Search, ShoppingCart } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ExternalLink,
+  Heart,
+  MapPin,
+  Search,
+  ShoppingCart,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { GuideCategoryIcon, PersonaIcon, ProductIcon } from '../components/Icons';
-import {
-  AcademicFooter,
-  AcademicNoticeBanner,
-  ResilientImage,
-} from '../components/WelcomeMateComponents';
+import { ResilientImage, SiteFooter } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
 import { WelcomeMateCatalog } from '../data/welcomeMateCatalog';
-import { AppLanguage, formatEur, getLocalizedText } from '../types/models';
+import { AppLanguage, formatEur, getLocalizedText, getProductKindLabel } from '../types/models';
 
 export function HomePage() {
   const { uiState, selectPersona, addToBasket, toggleFavorite } = useWelcomeMate();
@@ -30,9 +34,6 @@ export function HomePage() {
 
   return (
     <div className="space-y-8">
-      {/* Prototype Notice Banner */}
-      <AcademicNoticeBanner text={getLocalizedText(UiCopy.prototypeNoticeBanner, lang)} />
-
       {/* Hero Welcome Card */}
       <section className="overflow-hidden rounded-3xl border border-[#D0DDD9] bg-white">
         <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
@@ -46,7 +47,7 @@ export function HomePage() {
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7">
             <p className="text-xs font-semibold text-[#39847B]">
-              {getLocalizedText(UiCopy.prototypeBadge, lang)}
+              {getLocalizedText(UiCopy.citySubtitle, lang)}
             </p>
             <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#124C48] sm:text-4xl">
               {getLocalizedText(UiCopy.brandTitle, lang)}
@@ -56,8 +57,8 @@ export function HomePage() {
             </p>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#475E5B] sm:text-base">
               {lang === AppLanguage.EN
-                ? 'Your unified newcomer guide and illustrative arrival marketplace for students, professionals, and families moving to Worms, Germany.'
-                : 'Dein zentraler Orientierungs-Hub und illustrativer Starter-Marktplatz für Studierende, Fachkräfte und Familien in Worms, Deutschland.'}
+                ? 'Your unified newcomer guide and arrival marketplace for students, professionals and families moving to Worms, Germany.'
+                : 'Dein zentraler Orientierungs-Hub und Starter-Marktplatz für Studierende, Fachkräfte und Familien in Worms, Deutschland.'}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <button
@@ -155,7 +156,7 @@ export function HomePage() {
         <form onSubmit={handleGuideSearchSubmit} className="flex flex-col gap-2 sm:flex-row">
           <label htmlFor="home-guide-search" className="sr-only">
             {lang === AppLanguage.EN
-              ? 'Search newcomer guides, topics, and resources'
+              ? 'Search newcomer guides, topics and resources'
               : 'Ratgeber, Themen und Ressourcen durchsuchen'}
           </label>
           <div className="relative flex-1">
@@ -170,8 +171,8 @@ export function HomePage() {
               onChange={(e) => setGuideSearch(e.target.value)}
               placeholder={
                 lang === AppLanguage.EN
-                  ? 'Search Worms guides, topics, or external portals (e.g. Anmeldung, WG, VRN, Pfand)...'
-                  : 'Suche nach Worms-Ratgebern, Themen oder Portalen (z. B. Anmeldung, WG, VRN, Pfand)...'
+                  ? 'Search Worms guides, topics or portals (e.g. Anmeldung, WG, VRN, Doctolib)...'
+                  : 'Suche nach Worms-Ratgebern, Themen oder Portalen (z. B. Anmeldung, WG, VRN, Doctolib)...'
               }
               className="w-full rounded-xl border border-[#D0DDD9] bg-white py-2.5 pl-10 pr-4 text-sm text-[#172B29] placeholder:text-[#475E5B]/80 focus:border-[#124C48] focus:outline-none"
             />
@@ -206,7 +207,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Pilot City Worms Spotlight */}
+      {/* City Worms Spotlight */}
       <section className="overflow-hidden rounded-3xl border border-[#D0DDD9] bg-[#E7EFEA]">
         <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
           <div className="relative min-h-[200px] lg:col-span-5">
@@ -214,7 +215,7 @@ export function HomePage() {
               src="/images/img_worms_city.jpg"
               alt="Worms Rhine riverfront illustration"
               className="h-full w-full object-cover lg:absolute lg:inset-0"
-              fallbackTitle="Worms · Pilot City"
+              fallbackTitle="Worms, Germany"
             />
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7">
@@ -241,7 +242,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Featured Starter Essentials */}
+      {/* Featured Starter Essentials & Packages */}
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -265,64 +266,117 @@ export function HomePage() {
           {WelcomeMateCatalog.starterProducts.map((product) => {
             const isFavorite = uiState.favoriteProductIds.includes(product.id);
             const inBasketQty = uiState.basketQuantities[product.id] ?? 0;
+            const externalAction =
+              product.primaryExternalAction ??
+              (product.externalProviders && product.externalProviders.length > 0
+                ? {
+                    url: product.externalProviders[0].url,
+                    label: product.externalProviders[0].ctaLabel,
+                  }
+                : null);
 
             return (
               <article
                 key={product.id}
-                className="flex flex-col justify-between rounded-3xl border border-[#D0DDD9] bg-white p-4 transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#39847B]"
+                className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#D0DDD9] bg-white transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#39847B]"
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2EC] text-[#124C48]">
-                      <ProductIcon productId={product.id} className="h-5 w-5" />
-                    </span>
+                  {product.imageUrl ? (
+                    <div className="relative h-36 w-full overflow-hidden border-b border-[#EEF2EC] bg-[#EEF2EC]">
+                      <ResilientImage
+                        src={product.imageUrl}
+                        alt={getLocalizedText(product.title, lang)}
+                        className="h-full w-full object-cover"
+                        fallbackTitle={getLocalizedText(product.title, lang)}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => toggleFavorite(product.id)}
+                        className="absolute right-2.5 top-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#475E5B] shadow-sm transition-colors hover:bg-white"
+                        aria-label={isFavorite ? 'Remove favorite' : 'Favorite'}
+                        aria-pressed={isFavorite}
+                      >
+                        <Heart
+                          className={`h-4 w-4 ${isFavorite ? 'fill-[#124C48] text-[#124C48]' : ''}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between px-4 pt-4">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2EC] text-[#124C48]">
+                        <ProductIcon productId={product.id} className="h-5 w-5" />
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleFavorite(product.id)}
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#475E5B] transition-colors hover:bg-[#EEF2EC]"
+                        aria-label={isFavorite ? 'Remove favorite' : 'Favorite'}
+                        aria-pressed={isFavorite}
+                      >
+                        <Heart
+                          className={`h-5 w-5 ${isFavorite ? 'fill-[#124C48] text-[#124C48]' : ''}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="p-4">
+                    <p className="text-xs font-semibold text-[#39847B]">
+                      {getProductKindLabel(product.productKind, lang)} ·{' '}
+                      {getLocalizedText(product.categoryLabel, lang)}
+                    </p>
+
                     <button
                       type="button"
-                      onClick={() => toggleFavorite(product.id)}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#475E5B] transition-colors hover:bg-[#EEF2EC]"
-                      aria-label={isFavorite ? 'Remove favorite' : 'Favorite'}
-                      aria-pressed={isFavorite}
+                      onClick={() => navigate(`/product/${product.id}`)}
+                      className="mt-1.5 text-left text-sm font-semibold leading-snug text-[#172B29] hover:text-[#124C48]"
                     >
-                      <Heart
-                        className={`h-5 w-5 ${isFavorite ? 'fill-[#124C48] text-[#124C48]' : ''}`}
-                        aria-hidden="true"
-                      />
+                      {getLocalizedText(product.title, lang)}
                     </button>
+
+                    <p className="mt-1 truncate text-xs text-[#475E5B]">
+                      {getLocalizedText(product.paymentTypeLabel, lang)}
+                    </p>
                   </div>
-
-                  <p className="mt-3 text-xs font-semibold text-[#39847B]">
-                    {getLocalizedText(product.badge, lang)} · {getLocalizedText(product.categoryLabel, lang)}
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/product/${product.id}`)}
-                    className="mt-1.5 text-left text-sm font-semibold leading-snug text-[#172B29] hover:text-[#124C48]"
-                  >
-                    {getLocalizedText(product.title, lang)}
-                  </button>
-
-                  <p className="mt-1 truncate text-xs text-[#475E5B]">
-                    {getLocalizedText(product.illustrativeSeller, lang)}
-                  </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 pt-2 border-t border-[#EEF2EC]">
-                  <span className="tabular-nums text-base font-bold text-[#124C48]">
+                <div className="flex items-center justify-between gap-2 border-t border-[#EEF2EC] px-4 py-3">
+                  <span className="tabular-nums text-sm font-bold text-[#124C48]">
                     {formatEur(product.priceEur)}
+                    {product.billingFrequency === 'monthly'
+                      ? lang === AppLanguage.EN
+                        ? ' / mo'
+                        : ' / Monat'
+                      : ''}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => addToBasket(product.id)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
-                  >
-                    <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>
-                      {inBasketQty > 0
-                        ? `${getLocalizedText(UiCopy.addedToBasketCta, lang)} (${inBasketQty})`
-                        : getLocalizedText(UiCopy.addToBasketCta, lang)}
-                    </span>
-                  </button>
+                  {product.isAddableToBasket ? (
+                    <button
+                      type="button"
+                      onClick={() => addToBasket(product.id)}
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
+                    >
+                      <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>
+                        {inBasketQty > 0
+                          ? `${getLocalizedText(UiCopy.addedToBasketCta, lang)} (${inBasketQty})`
+                          : getLocalizedText(UiCopy.addToBasketCta, lang)}
+                      </span>
+                    </button>
+                  ) : (
+                    externalAction && (
+                      <a
+                        href={externalAction.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39]"
+                      >
+                        <span>{getLocalizedText(externalAction.label, lang)}</span>
+                        <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      </a>
+                    )
+                  )}
                 </div>
               </article>
             );
@@ -364,8 +418,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Academic Prototype Footer */}
-      <AcademicFooter
+      {/* Site Footer */}
+      <SiteFooter
         language={lang}
         onAboutClick={() => navigate('/about')}
         onBasketClick={() => navigate('/basket')}

@@ -12,10 +12,13 @@ import {
   HeartPulse,
   Home,
   Landmark,
+  Languages,
   MapPin,
   Plug,
   ShoppingBag,
+  Sofa,
   Store,
+  Ticket,
   TrainFront,
   Wifi,
 } from 'lucide-react';
@@ -67,6 +70,14 @@ export function ProductIcon({ productId, className = 'w-5 h-5' }: { productId: s
       return <FolderOpen className={className} aria-hidden="true" />;
     case 'worms-rain-kit':
       return <Bike className={className} aria-hidden="true" />;
+    case 'starter-furniture-package':
+      return <Sofa className={className} aria-hidden="true" />;
+    case 'complete-connectivity-package':
+      return <Wifi className={className} aria-hidden="true" />;
+    case 'translation-interpreting-service':
+      return <Languages className={className} aria-hidden="true" />;
+    case 'deutschlandticket':
+      return <Ticket className={className} aria-hidden="true" />;
     default:
       return <ShoppingBag className={className} aria-hidden="true" />;
   }

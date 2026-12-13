@@ -1,6 +1,5 @@
 import { Minus, Plus, ShoppingBag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { AcademicNoticeBanner } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
 import { WelcomeMateCatalog } from '../data/welcomeMateCatalog';
@@ -20,19 +19,15 @@ export function BasketPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
-      <AcademicNoticeBanner text={getLocalizedText(UiCopy.illustrativeProductNotice, lang)} />
-
       {itemsInBasket.length === 0 ? (
         <section className="rounded-3xl border border-[#D0DDD9] bg-white p-8 text-center">
           <h1 className="font-display text-xl font-semibold text-[#172B29]">
-            {lang === AppLanguage.EN
-              ? 'Your prototype basket is empty'
-              : 'Dein Warenkorb ist noch leer'}
+            {lang === AppLanguage.EN ? 'Your shopping basket is empty' : 'Dein Warenkorb ist noch leer'}
           </h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-[#475E5B]">
             {lang === AppLanguage.EN
-              ? 'Add illustrative starter items from the homepage or shop to test local basket persistence.'
-              : 'Füge illustrative Starter-Artikel hinzu, um die lokale Warenkorb-Speicherung zu testen.'}
+              ? 'Add starter essentials or packages from the shop to preview your basket and checkout summary.'
+              : 'Füge Starter-Artikel oder Pakete aus dem Shop hinzu, um deinen Warenkorb und die Checkout-Übersicht zu testen.'}
           </p>
           <button
             type="button"
@@ -55,7 +50,7 @@ export function BasketPage() {
                     {getLocalizedText(product.title, lang)}
                   </h2>
                   <p className="tabular-nums mt-0.5 text-xs font-medium text-[#124C48]">
-                    {formatEur(product.priceEur)}
+                    {formatEur(product.priceEur)} · {getLocalizedText(product.paymentTypeLabel, lang)}
                   </p>
                 </div>
 
@@ -87,7 +82,7 @@ export function BasketPage() {
           <section className="rounded-3xl border border-[#D0DDD9] bg-[#E7EFEA] p-6">
             <div className="flex items-center justify-between gap-4">
               <span className="text-base font-semibold text-[#172B29]">
-                {lang === AppLanguage.EN ? 'Illustrative Subtotal' : 'Illustrativer Zwischenstand'}
+                {lang === AppLanguage.EN ? 'Estimated Subtotal' : 'Geschätzte Zwischensumme'}
               </span>
               <span className="tabular-nums font-display text-2xl font-bold text-[#124C48]">
                 {formatEur(basketSubtotalEur)}
@@ -101,9 +96,7 @@ export function BasketPage() {
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span>
-                {lang === AppLanguage.EN
-                  ? 'Proceed to Simulated Checkout'
-                  : 'Zum simulierten Checkout'}
+                {lang === AppLanguage.EN ? 'Proceed to Checkout' : 'Weiter zum Checkout'}
               </span>
             </button>
           </section>

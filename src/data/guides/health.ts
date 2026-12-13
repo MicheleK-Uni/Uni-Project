@@ -3,15 +3,9 @@ import type { GuideCategoryDetail } from '../../types/guides';
 export const healthGuide: GuideCategoryDetail = {
   id: 'health',
   introduction: {
-    en: 'Health insurance is mandatory for everyone residing or studying in Germany. Understanding how statutory (public) and private coverage differ, how to register with a family doctor (Hausarzt), and who to call in urgent situations ensures peace of mind from day one.',
-    de: 'Eine Krankenversicherung ist in Deutschland für alle Einwohner und Studierenden verpflichtend. Wer gesetzliche und private Begriffe, den Ablauf bei Hausarzt und Apotheke sowie die Notrufnummern kennt, ist im Alltag gut abgesichert.',
+    en: 'Health insurance is mandatory for everyone residing or studying in Germany. Understanding how public and private coverage terms differ, how to search for doctors and book appointments online with Doctolib or a Hausarzt and knowing which number to call in urgent situations gives you confidence from day one. This guide provides general orientation only and does not offer medical advice or recommend specific insurance policies.',
+    de: 'Eine Krankenversicherung ist in Deutschland für alle Einwohner und Studierenden verpflichtend. Wer gesetzliche und private Begriffe, die Arztsuche und Online-Terminbuchung über Doctolib oder beim Hausarzt sowie die Notrufnummern kennt, ist im Alltag gut abgesichert. Dieser Ratgeber bietet allgemeine Orientierung und keine medizinische Beratung oder Tarifempfehlung.',
   },
-  importantNotices: [
-    {
-      en: 'Disclaimer: WelcomeMate provides general orientation only and does not offer medical advice or recommend specific health insurance policies. In a medical emergency, contact official emergency services immediately.',
-      de: 'Hinweis: WelcomeMate bietet nur allgemeine Orientierung und keine medizinische Beratung oder Tarifempfehlung. Wende dich im Notfall direkt an die offiziellen Notrufstellen.',
-    },
-  ],
   emergencyNumbers: [
     {
       number: '112',
@@ -21,7 +15,7 @@ export const healthGuide: GuideCategoryDetail = {
       },
       description: {
         en: 'Emergency ambulance and fire services across Germany and the EU (24/7, free of charge).',
-        de: 'Rettungsdienst und Feuerwehr bundesweit und EU-weit (rund um die Uhr, kostenlos).',
+        de: 'Rettungsdienst und Feuerwehr bundesweit und EU-weit rund um die Uhr und kostenlos.',
       },
     },
     {
@@ -36,6 +30,29 @@ export const healthGuide: GuideCategoryDetail = {
       },
     },
   ],
+  doctolibHighlight: {
+    name: 'Doctolib',
+    url: 'https://www.doctolib.de/',
+    description: {
+      en: 'Find doctors and healthcare professionals, search for available appointments and book medical appointments online.',
+      de: 'Finde Ärztinnen, Ärzte und medizinische Fachkräfte, suche verfügbare Termine und buche Arzttermine direkt online.',
+    },
+    ctaLabel: {
+      en: 'Find a doctor and book an appointment',
+      de: 'Arzt finden und Termin buchen',
+    },
+    searchTopics: [
+      { en: 'General practitioners', de: 'Hausärztinnen und Hausärzte' },
+      { en: 'Specialists', de: 'Fachärztinnen und Fachärzte' },
+      { en: 'Healthcare professionals', de: 'Medizinische Fachkräfte' },
+      { en: 'Available appointments', de: 'Freie Termine' },
+      { en: 'Doctors in Worms', de: 'Ärztinnen und Ärzte in Worms' },
+    ],
+    filterDetails: {
+      en: 'Depending on available search options, you can filter results by language, medical specialty and insurance type (statutory or private).',
+      de: 'Je nach verfügbaren Suchoptionen lassen sich Ergebnisse nach Sprache, Fachrichtung und Versicherungsart (gesetzlich oder privat) filtern.',
+    },
+  },
   topics: [
     {
       id: 'health-insurance-germany',
@@ -44,7 +61,7 @@ export const healthGuide: GuideCategoryDetail = {
         de: 'Krankenversicherung in Deutschland',
       },
       body: {
-        en: 'Germany operates a dual health insurance system consisting of statutory health insurance (Gesetzliche Krankenversicherung — GKV) and private health insurance (Private Krankenversicherung — PKV). Proof of valid insurance is typically required for university enrollment (Immatrikulation) and residence permit procedures.',
+        en: 'Germany operates a dual health insurance system consisting of statutory health insurance (Gesetzliche Krankenversicherung, GKV) and private health insurance (Private Krankenversicherung, PKV). Proof of valid insurance is typically required for university enrollment (Immatrikulation) and residence permit procedures.',
         de: 'Deutschland nutzt ein System aus gesetzlicher (GKV) und privater Krankenversicherung (PKV). Ein gültiger Versicherungsnachweis ist in der Regel Voraussetzung für die Immatrikulation und den Aufenthaltstitel.',
       },
     },
@@ -52,7 +69,7 @@ export const healthGuide: GuideCategoryDetail = {
       id: 'public-vs-private',
       title: {
         en: 'Public and private health insurance terminology',
-        de: 'Begriffe: Gesetzliche vs. private Versicherung',
+        de: 'Begriffe: Gesetzliche und private Versicherung',
       },
       body: {
         en: 'Public statutory funds (Krankenkassen) provide standardized benefits and issue an electronic health card (Gesundheitskarte) for direct billing with doctors. Private policies operate via individual contracts where patients often pay medical invoices first and submit receipts for reimbursement.',
@@ -66,14 +83,14 @@ export const healthGuide: GuideCategoryDetail = {
         de: 'Krankenversicherung für internationale Studierende',
       },
       body: {
-        en: 'International students from EU/EEA countries may be able to use a European Health Insurance Card (EHIC), while many degree-seeking students enroll in a statutory student tariff or verify exemption rules. Contact Hochschule Worms International Center or a statutory fund directly to confirm your specific case.',
-        de: 'Studierende aus der EU/dem EWR nutzen häufig die Europäische Krankenversicherungskarte (EHIC), während viele andere Studierende eine studentische Krankenversicherung abschließen. Das International Center der Hochschule Worms oder eine Krankenkasse klären den Einzelfall.',
+        en: 'International students from EU or EEA countries may be able to use a European Health Insurance Card (EHIC), while many degree-seeking students enroll in a statutory student tariff or verify exemption rules. Contact Hochschule Worms International Center or a statutory fund directly to confirm your specific case.',
+        de: 'Studierende aus der EU oder dem EWR nutzen häufig die Europäische Krankenversicherungskarte (EHIC), während viele andere Studierende eine studentische Krankenversicherung abschließen. Das International Center der Hochschule Worms oder eine Krankenkasse klären den Einzelfall.',
       },
     },
     {
       id: 'visiting-doctor',
       title: {
-        en: 'Visiting a doctor (Hausarzt & Facharzt)',
+        en: 'Visiting a doctor (Hausarzt and Facharzt)',
         de: 'Arztbesuch in Deutschland',
       },
       body: {
@@ -89,18 +106,18 @@ export const healthGuide: GuideCategoryDetail = {
       },
       body: {
         en: 'Over-the-counter and prescription medicines in Germany are sold only in licensed pharmacies (Apotheke), marked by a red "A" sign. Outside regular hours, rotating emergency pharmacies (Notdienstapotheken) stay open overnight and on Sundays.',
-        de: 'Medikamente gibt es in Deutschland nur in Apotheken (erkennbar am roten „A“). Außerhalb der Öffnungszeiten übernehmen wechselnde Notdienstapotheken die Versorgung abends und sonntags.',
+        de: 'Medikamente gibt es in Deutschland nur in Apotheken (erkennbar am roten A). Außerhalb der Öffnungszeiten übernehmen wechselnde Notdienstapotheken die Versorgung abends und sonntags.',
       },
     },
     {
       id: 'medical-appointments',
       title: {
-        en: 'Medical appointments',
-        de: 'Termine vereinbaren',
+        en: 'Medical appointments and online booking with Doctolib',
+        de: 'Arzttermine vereinbaren und Online-Buchung über Doctolib',
       },
       body: {
-        en: 'Doctors in Germany work mostly by appointment (Termin). You can call practices directly, check online booking options, or use the 116117 appointment service for statutory insurance patients.',
-        de: 'Arztpraxen arbeiten überwiegend mit Terminvergabe. Termine lassen sich telefonisch, über Praxiswebsites oder den Terminservice unter 116117 vereinbaren.',
+        en: 'Doctors in Germany work mostly by appointment (Termin). You can call practices directly, use the 116117 appointment service or search online platforms such as Doctolib to find general practitioners, specialists and healthcare professionals in Worms, check available appointments and filter by language, specialty and insurance type where available.',
+        de: 'Arztpraxen arbeiten überwiegend mit Terminvergabe. Termine lassen sich telefonisch, über 116117 oder online über Plattformen wie Doctolib suchen. Dort kannst du je nach Suchoption nach Hausärzten, Fachärzten, freien Terminen in Worms sowie nach Sprache, Fachrichtung und Versicherungsart filtern.',
       },
     },
     {
@@ -110,7 +127,7 @@ export const healthGuide: GuideCategoryDetail = {
         de: 'Notruf und medizinische Hilfe',
       },
       body: {
-        en: 'Call 112 immediately for acute, life-threatening emergencies such as severe injuries, chest pain, or breathing difficulties. Call 116117 for urgent medical help outside opening hours when the condition is not life-threatening.',
+        en: 'Call 112 immediately for acute, life-threatening emergencies such as severe injuries, chest pain or breathing difficulties. Call 116117 for urgent medical help outside opening hours when the condition is not life-threatening.',
         de: 'Wähle 112 bei akuten, lebensbedrohlichen Notfällen. Für dringende medizinische Hilfe außerhalb der Praxiszeiten ohne Lebensgefahr steht 116117 bereit.',
       },
     },
@@ -124,23 +141,23 @@ export const healthGuide: GuideCategoryDetail = {
       },
     },
     {
-      title: { en: 'Carry your Gesundheitskarte', de: 'Gesundheitskarte stets mitführen' },
+      title: { en: 'Search for a local doctor or book via Doctolib', de: 'Praxis vor Ort oder über Doctolib finden' },
       description: {
-        en: 'Present your insurance card at every doctor or clinic visit.',
-        de: 'Lege die Gesundheitskarte bei jedem Arzt- oder Klinikbesuch vor.',
+        en: 'Locate a general practitioner (Hausarzt) in Worms and filter by language, specialty and insurance type where supported.',
+        de: 'Suche eine Hausarztpraxis in Worms und filtere bei Bedarf nach Sprache, Fachrichtung und Versicherungsart.',
       },
     },
     {
-      title: { en: 'Save 112 and 116117 in your phone', de: '112 und 116117 im Handy speichern' },
+      title: { en: 'Carry your Gesundheitskarte and save 112 and 116117', de: 'Gesundheitskarte mitführen und 112 sowie 116117 speichern' },
       description: {
-        en: 'Keep both numbers saved alongside your local address in Worms.',
-        de: 'Speichere beide Nummern zusammen mit deiner aktuellen Adresse in Worms.',
+        en: 'Present your insurance card at every clinic visit and keep both urgent numbers saved in your phone.',
+        de: 'Lege die Gesundheitskarte bei jedem Besuch vor und speichere beide Notrufnummern im Telefon.',
       },
     },
   ],
   checklistTitle: {
     en: 'Interactive Healthcare Readiness Checklist',
-    de: 'Interaktive Checkliste: Gesundheit & Versicherung',
+    de: 'Interaktive Checkliste: Gesundheit und Versicherung',
   },
   checklist: [
     {
@@ -160,8 +177,8 @@ export const healthGuide: GuideCategoryDetail = {
     {
       id: 'health_chk_3',
       text: {
-        en: 'Locate a nearby general practitioner (Hausarzt) and pharmacy in Worms',
-        de: 'Hausarztpraxis und Apotheke in der Nähe in Worms heraussuchen',
+        en: 'Locate a nearby general practitioner (Hausarzt) and pharmacy in Worms via Doctolib or Maps',
+        de: 'Hausarztpraxis und Apotheke in der Nähe in Worms über Doctolib oder Maps heraussuchen',
       },
     },
     {
@@ -173,6 +190,21 @@ export const healthGuide: GuideCategoryDetail = {
     },
   ],
   resources: [
+    {
+      id: 'doctolib',
+      name: 'Doctolib',
+      url: 'https://www.doctolib.de/',
+      description: {
+        en: 'Find doctors and healthcare professionals, search for available appointments and book medical appointments online.',
+        de: 'Ärztinnen, Ärzte und medizinische Fachkräfte finden, freie Termine suchen und online buchen.',
+      },
+      type: 'commercial_provider',
+      icon: 'heart',
+      ctaLabel: {
+        en: 'Find a doctor and book an appointment',
+        de: 'Arzt finden und Termin buchen',
+      },
+    },
     {
       id: 'gesund-bund',
       name: 'Official German Health Information Portal',
@@ -259,8 +291,8 @@ export const healthGuide: GuideCategoryDetail = {
   ],
   practicalTips: [
     {
-      en: 'When calling a doctor’s office, ask politely whether English or another language is spoken at the practice.',
-      de: 'Frage bei der Terminvereinbarung kurz nach, ob in der Praxis auch Englisch gesprochen wird.',
+      en: 'When booking via Doctolib or calling a practice, check language filters or ask politely whether English or another language is spoken at the practice.',
+      de: 'Prüfe bei Doctolib die Sprachfilter oder frage bei der Terminvereinbarung kurz nach, welche Sprachen in der Praxis gesprochen werden.',
     },
     {
       en: 'Electronic prescriptions (E-Rezept) are commonly loaded directly onto your Gesundheitskarte and redeemed at any Apotheke.',
@@ -271,14 +303,14 @@ export const healthGuide: GuideCategoryDetail = {
     {
       term: 'Krankenversicherung',
       explanation: {
-        en: 'Health insurance coverage (mandatory for residents and students in Germany).',
-        de: 'Krankenversicherung – für alle Einwohner und Studierenden verpflichtend.',
+        en: 'Health insurance coverage, mandatory for residents and students in Germany.',
+        de: 'Krankenversicherung, für alle Einwohner und Studierenden verpflichtend.',
       },
     },
     {
       term: 'Hausarzt',
       explanation: {
-        en: 'General practitioner / family doctor who acts as your primary medical contact.',
+        en: 'General practitioner or family doctor who acts as your primary medical contact.',
         de: 'Hausarztpraxis als erste ärztliche Anlaufstelle.',
       },
     },
@@ -299,7 +331,7 @@ export const healthGuide: GuideCategoryDetail = {
     {
       term: 'Überweisung',
       explanation: {
-        en: 'Doctor’s referral document directing you to a medical specialist.',
+        en: 'Doctor referral document directing you to a medical specialist.',
         de: 'Ärztliche Überweisung an eine Facharztpraxis.',
       },
     },
@@ -317,25 +349,39 @@ export const healthGuide: GuideCategoryDetail = {
       de: 'Medizinische Versorgung in Worms',
     },
     summary: {
-      en: 'Worms has local general practitioners, dental offices, pharmacies in the city center and neighborhoods, plus Klinikum Worms for hospital care.',
-      de: 'In Worms gibt es Hausarzt- und Facharztpraxen, Apotheken in allen Stadtteilen sowie das Klinikum Worms für die stationäre Versorgung.',
+      en: 'Worms has local general practitioners, specialists and pharmacies across the city center and districts, alongside Klinikum Worms for hospital care. You can also search Doctolib or Google Maps for doctors and pharmacies in Worms.',
+      de: 'In Worms gibt es Hausarzt- und Facharztpraxen, Apotheken in den Stadtteilen sowie das Klinikum Worms für die stationäre Versorgung. Über Doctolib oder Google Maps lassen sich Praxen und Apotheken in Worms direkt suchen.',
     },
     highlights: [
       {
-        en: 'Use the Google Maps quick search buttons below to locate practices and pharmacies near your address.',
-        de: 'Mit den Google-Maps-Suchbuttons unten findest du Praxen und Apotheken in deiner Nähe.',
+        en: 'Use Doctolib to search for available appointments and filter by specialty, language and insurance type where supported.',
+        de: 'Nutze Doctolib, um freie Termine zu finden und je nach Angebot nach Fachrichtung, Sprache und Versicherungsart zu filtern.',
+      },
+      {
+        en: 'Use the Google Maps quick search buttons below to locate practices, pharmacies and hospitals in Worms.',
+        de: 'Mit den Google-Maps-Suchbuttons unten findest du Praxen, Apotheken und Krankenhäuser in Worms.',
       },
     ],
   },
   faqs: [
     {
       question: {
-        en: 'Can WelcomeMate advise which Krankenkasse I should pick?',
+        en: 'How can I find a doctor in Worms?',
+        de: 'Wie finde ich eine Ärztin oder einen Arzt in Worms?',
+      },
+      answer: {
+        en: 'You can search online platforms such as Doctolib (doctolib.de) to find general practitioners, specialists and available appointments in Worms, often with filters for language, specialty and insurance type. You can also use the Google Maps search links for Worms or the official 116117 appointment service.',
+        de: 'Du kannst Online-Plattformen wie Doctolib (doctolib.de) nutzen, um Hausärzte, Fachärzte und freie Termine in Worms zu suchen und nach Sprache, Fachrichtung oder Versicherungsart zu filtern. Alternativ helfen die Google-Maps-Links für Worms oder der Terminservice unter 116117.',
+      },
+    },
+    {
+      question: {
+        en: 'Can WelcomeMate recommend a specific Krankenkasse or insurance tariff?',
         de: 'Kann WelcomeMate mir eine bestimmte Krankenkasse empfehlen?',
       },
       answer: {
-        en: 'No. WelcomeMate is an academic prototype and presents providers strictly as neutral examples without recommending specific insurance policies.',
-        de: 'Nein. WelcomeMate ist ein akademischer Prototyp und nennt Kassen nur als neutrale Beispiele ohne Tarifempfehlung.',
+        en: 'No. WelcomeMate provides neutral orientation only, lists health insurers as examples and does not offer medical advice or recommend specific policies.',
+        de: 'Nein. WelcomeMate bietet allgemeine Orientierung, nennt Krankenkassen lediglich als neutrale Beispiele und erteilt keine medizinische Beratung oder Tarifempfehlung.',
       },
     },
     {
@@ -344,8 +390,8 @@ export const healthGuide: GuideCategoryDetail = {
         de: 'Welche Nummer wähle ich nachts bei dringenden, aber nicht lebensbedrohlichen Beschwerden?',
       },
       answer: {
-        en: 'Call 116117 for the statutory on-call medical service across Germany. Only call 112 for emergencies.',
-        de: 'Wähle 116117 für den ärztlichen Bereitschaftsdienst. Bei akuten Notfällen immer 112.',
+        en: 'Call 116117 for the statutory on-call medical service across Germany. Only call 112 for life-threatening emergencies.',
+        de: 'Wähle 116117 für den ärztlichen Bereitschaftsdienst. Bei lebensbedrohlichen Notfällen immer 112.',
       },
     },
   ],

@@ -3,7 +3,7 @@ import { GraduationCap, ImageOff, Info } from 'lucide-react';
 import { UiCopy } from '../data/stringsCatalog';
 import { AppLanguage, getLocalizedText } from '../types/models';
 
-export function AcademicNoticeBanner({ text, className = '' }: { text: string; className?: string }) {
+export function InfoNoticeBanner({ text, className = '' }: { text: string; className?: string }) {
   return (
     <div
       className={`flex items-start gap-3 rounded-2xl border border-[#D0DDD9] bg-[#EBF7D4] px-4 py-3.5 text-[#172B29] ${className}`}
@@ -15,27 +15,25 @@ export function AcademicNoticeBanner({ text, className = '' }: { text: string; c
   );
 }
 
-export function TemporaryMilestoneCard({
-  language,
+export function SectionIntroCard({
+  eyebrow,
   title,
-  plannedDescription,
+  description,
   extraNotice,
 }: {
-  language: AppLanguage;
+  eyebrow?: string;
   title: string;
-  plannedDescription: string;
+  description: string;
   extraNotice?: string;
 }) {
   return (
     <section className="rounded-3xl border border-[#D0DDD9] bg-white p-6">
-      <p className="text-xs font-semibold text-[#39847B]">
-        {getLocalizedText(UiCopy.tempPhaseBadge, language)}
-      </p>
-      <h2 className="mt-2 font-display text-xl font-semibold text-[#172B29] sm:text-2xl">{title}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-[#475E5B] sm:text-base">{plannedDescription}</p>
+      {eyebrow && <p className="text-xs font-semibold text-[#39847B]">{eyebrow}</p>}
+      <h1 className="mt-1 font-display text-2xl font-semibold text-[#172B29] sm:text-3xl">{title}</h1>
+      <p className="mt-2 text-sm leading-relaxed text-[#475E5B] sm:text-base">{description}</p>
       {extraNotice && (
         <div className="mt-4">
-          <AcademicNoticeBanner text={extraNotice} />
+          <InfoNoticeBanner text={extraNotice} />
         </div>
       )}
     </section>
@@ -79,7 +77,7 @@ export function ResilientImage({
   );
 }
 
-export function AcademicFooter({
+export function SiteFooter({
   language,
   onAboutClick,
   onBasketClick,
@@ -93,11 +91,11 @@ export function AcademicFooter({
       <div className="flex items-center gap-2.5">
         <GraduationCap className="h-5 w-5 shrink-0 text-[#D7F0AC]" aria-hidden="true" />
         <h2 className="font-display text-lg font-semibold text-white">
-          {getLocalizedText(UiCopy.footerAcademicHeader, language)}
+          {getLocalizedText(UiCopy.footerHeader, language)}
         </h2>
       </div>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/90">
-        {getLocalizedText(UiCopy.footerAcademicDetails, language)}
+        {getLocalizedText(UiCopy.footerDetails, language)}
       </p>
       <div className="my-5 border-t border-white/20" />
       <div className="flex flex-col gap-3 sm:flex-row">

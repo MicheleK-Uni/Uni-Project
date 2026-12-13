@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { TemporaryMilestoneCard } from '../components/WelcomeMateComponents';
+import { InfoNoticeBanner, SectionIntroCard } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
 import { AppLanguage, formatEur, getLocalizedText } from '../types/models';
@@ -16,29 +16,31 @@ export function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
-      <TemporaryMilestoneCard
-        language={lang}
-        title={
+      <SectionIntroCard
+        title={lang === AppLanguage.EN ? 'Checkout Summary' : 'Checkout-Übersicht'}
+        description={
           lang === AppLanguage.EN
-            ? 'Simulated Academic Checkout'
-            : 'Simulierter akademischer Checkout'
+            ? 'Review your selected starter items below. No personal addresses, payment cards or billing details are collected here.'
+            : 'Prüfe unten deine ausgewählten Starter-Artikel. Es werden keine persönlichen Adressen, Zahlungskarten oder Abrechnungsdaten erfasst.'
         }
-        plannedDescription={
+      />
+
+      <InfoNoticeBanner
+        text={
           lang === AppLanguage.EN
-            ? 'This prototype step demonstrates the e-commerce flow without collecting personal addresses, payment cards, or real orders.'
-            : 'Dieser Prototyp-Schritt demonstriert den Bestellablauf ohne Erfassung persönlicher Adressen, Zahlungsdaten oder echter Bestellungen.'
+            ? 'No real payment or real order takes place during this checkout step. This view demonstrates the order confirmation flow only.'
+            : 'In diesem Schritt findet keine echte Zahlung und keine echte Bestellung statt. Die Ansicht dient ausschließlich zur Vorschau des Bestellablaufs.'
         }
-        extraNotice={getLocalizedText(UiCopy.illustrativeProductNotice, lang)}
       />
 
       <section className="rounded-3xl border border-[#D0DDD9] bg-white p-6 space-y-2">
         <p className="tabular-nums text-base font-medium text-[#172B29]">
           {lang === AppLanguage.EN
-            ? `Items in simulated basket: ${totalBasketItems}`
-            : `Artikel im simulierten Warenkorb: ${totalBasketItems}`}
+            ? `Items in basket: ${totalBasketItems}`
+            : `Artikel im Warenkorb: ${totalBasketItems}`}
         </p>
         <p className="tabular-nums font-display text-2xl font-bold text-[#124C48]">
-          {`${lang === AppLanguage.EN ? 'Illustrative Total' : 'Illustrativer Gesamtbetrag'}: ${formatEur(basketSubtotalEur)}`}
+          {`${lang === AppLanguage.EN ? 'Estimated Total' : 'Geschätzter Gesamtbetrag'}: ${formatEur(basketSubtotalEur)}`}
         </p>
       </section>
 
@@ -55,7 +57,7 @@ export function CheckoutPage() {
           onClick={handleConfirm}
           className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[#124C48] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
         >
-          {lang === AppLanguage.EN ? 'Place Simulated Order' : 'Demo-Bestellung abschließen'}
+          {lang === AppLanguage.EN ? 'Confirm Order Preview' : 'Bestellvorschau abschließen'}
         </button>
       </div>
     </div>

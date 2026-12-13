@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { TemporaryMilestoneCard } from '../components/WelcomeMateComponents';
+import { SectionIntroCard } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
 import { WelcomeMateCatalog } from '../data/welcomeMateCatalog';
@@ -13,17 +13,17 @@ export function JourneyPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <TemporaryMilestoneCard
-        language={lang}
+      <SectionIntroCard
+        eyebrow={getLocalizedText(UiCopy.citySubtitle, lang)}
         title={
           lang === AppLanguage.EN
-            ? 'My Journey & Arrival Checklist'
-            : 'Mein Weg & Ankunfts-Checkliste'
+            ? 'My Journey and Arrival Checklist'
+            : 'Mein Weg und Ankunfts-Checkliste'
         }
-        plannedDescription={
+        description={
           lang === AppLanguage.EN
-            ? 'This is a clearly labeled temporary shell for the personalized newcomer journey. Sample tasks and your selected profile below already persist locally on your device.'
-            : 'Dies ist eine vorläufige Seite für deine persönliche Checkliste. Beispiel-Aufgaben und dein gewähltes Profil werden bereits lokal auf deinem Gerät gespeichert.'
+            ? 'Track your arrival milestones in Worms from finding accommodation and obtaining your Wohnungsgeberbestätigung to registering your address and setting up daily life. Your selected profile and checklist progress save automatically in your browser.'
+            : 'Verfolge deine wichtigsten Ankunftsschritte in Worms von der Wohnungssuche und Wohnungsgeberbestätigung bis zur Anmeldung und Mobilität. Profil und Fortschritt werden lokal in deinem Browser gespeichert.'
         }
       />
 

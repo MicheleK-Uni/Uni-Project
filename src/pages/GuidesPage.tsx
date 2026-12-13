@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, ExternalLink, Search, X } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { GuideCategoryIcon } from '../components/Icons';
-import { AcademicNoticeBanner } from '../components/WelcomeMateComponents';
+import { InfoNoticeBanner } from '../components/WelcomeMateComponents';
 import { getResourceTypeLabel } from '../types/guides';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { guideDetailsById } from '../data/guides';
@@ -85,7 +85,7 @@ export function GuidesPage() {
     <div className="mx-auto max-w-5xl space-y-6">
       <section className="rounded-3xl border border-[#D0DDD9] bg-white p-6 sm:p-8">
         <p className="text-xs font-semibold text-[#39847B]">
-          {getLocalizedText(UiCopy.prototypeBadge, lang)}
+          {getLocalizedText(UiCopy.citySubtitle, lang)}
         </p>
         <h1 className="mt-2 font-display text-2xl font-bold text-[#172B29] sm:text-3xl">
           {lang === AppLanguage.EN
@@ -94,15 +94,15 @@ export function GuidesPage() {
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#475E5B] sm:text-base">
           {lang === AppLanguage.EN
-            ? 'Explore all eight interactive newcomer guides tailored to arriving, studying, working, and living in Worms, Germany. Each guide includes step-by-step instructions, interactive checklists saved on your device, German vocabulary, and verified external portals.'
+            ? 'Explore all eight interactive newcomer guides tailored to arriving, studying, working and living in Worms, Germany. Each guide includes step-by-step instructions, interactive checklists saved on your device, German vocabulary and verified external portals.'
             : 'Entdecke alle acht interaktiven Ratgeber für Ankunft, Studium, Arbeit und Alltag in Worms. Jeder Bereich enthält Schritt-für-Schritt-Anleitungen, lokal gespeicherte Checklisten, deutsche Fachbegriffe und externe Portale.'}
         </p>
 
-        {/* Search across categories, topics, vocabulary & resources */}
+        {/* Search across categories, topics, vocabulary and resources */}
         <div className="mt-5">
           <label htmlFor="guide-hub-search" className="sr-only">
             {lang === AppLanguage.EN
-              ? 'Search guide categories, topics, and resources'
+              ? 'Search guide categories, topics and resources'
               : 'Ratgeber, Themen und Ressourcen durchsuchen'}
           </label>
           <div className="relative">
@@ -117,8 +117,8 @@ export function GuidesPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
                 lang === AppLanguage.EN
-                  ? 'Search categories, topics, German terms, or websites (e.g. Anmeldung, WG, Pfand, Sparkasse)...'
-                  : 'Suche nach Kategorien, Themen, Begriffen oder Websites (z. B. Anmeldung, WG, Pfand, VRN)...'
+                  ? 'Search categories, topics, German terms or websites (e.g. Anmeldung, WG, VRN, Doctolib)...'
+                  : 'Suche nach Kategorien, Themen, Begriffen oder Websites (z. B. Anmeldung, WG, VRN, Doctolib)...'
               }
               className="w-full rounded-2xl border border-[#D0DDD9] bg-[#F7F8F4] py-3 pl-10 pr-10 text-sm text-[#172B29] placeholder:text-[#475E5B]/80 focus:border-[#124C48] focus:bg-white focus:outline-none"
             />
@@ -136,7 +136,7 @@ export function GuidesPage() {
         </div>
       </section>
 
-      <AcademicNoticeBanner text={getLocalizedText(UiCopy.externalServiceDisclaimer, lang)} />
+      <InfoNoticeBanner text={getLocalizedText(UiCopy.externalServiceSummary, lang)} />
 
       {/* Category Cards Grid */}
       <section className="space-y-3">
@@ -207,7 +207,7 @@ export function GuidesPage() {
         )}
       </section>
 
-      {/* Direct Topic, Vocabulary & Resource Search Matches */}
+      {/* Direct Topic, Vocabulary and Resource Search Matches */}
       {searchResults && (
         <div className="space-y-6">
           {searchResults.topicMatches.length > 0 && (

@@ -4,9 +4,12 @@ import {
   BookOpen,
   Briefcase,
   Building2,
+  CalendarCheck,
   Check,
+  CheckCircle2,
   ChevronDown,
   ExternalLink,
+  FileCheck2,
   Footprints,
   Globe,
   GraduationCap,
@@ -19,6 +22,7 @@ import {
   ShoppingBag,
   ShoppingCart,
   Store,
+  Ticket,
   TrainFront,
   Utensils,
   Wifi,
@@ -26,11 +30,14 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ProductIcon } from './Icons';
+import { ResilientImage } from './WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
 import { WelcomeMateCatalog } from '../data/welcomeMateCatalog';
 import {
   getResourceTypeLabel,
+  type DeutschlandticketSection,
+  type DoctolibHighlightSection,
   type EmergencyNumberEntry,
   type GoogleMapsSearchButton,
   type GuideChecklistItem,
@@ -38,8 +45,9 @@ import {
   type GuideResource,
   type GuideVocabularyItem,
   type ResourceIconKey,
+  type TransportNetworksSection,
 } from '../types/guides';
-import { AppLanguage, formatEur, getLocalizedText } from '../types/models';
+import { AppLanguage, formatEur, getLocalizedText, getProductKindLabel, type LocalizedText } from '../types/models';
 
 function ResourceIcon({ icon, className = 'h-5 w-5' }: { icon: ResourceIconKey; className?: string }) {
   switch (icon) {
@@ -77,6 +85,250 @@ function ResourceIcon({ icon, className = 'h-5 w-5' }: { icon: ResourceIconKey; 
   }
 }
 
+export function WohnungsgeberHighlightCard({
+  highlight,
+  language,
+}: {
+  highlight: {
+    title: LocalizedText;
+    body: LocalizedText;
+    wormsLinkUrl: string;
+    wormsLinkLabel: LocalizedText;
+  };
+  language: AppLanguage;
+}) {
+  return (
+    <section className="rounded-3xl border border-[#39847B]/40 bg-[#EBF7D4] p-6 space-y-3">
+      <div className="flex items-start gap-3">
+        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#124C48] text-[#D7F0AC]">
+          <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1 space-y-2">
+          <h2 className="font-display text-lg font-semibold text-[#172B29] sm:text-xl">
+            {getLocalizedText(highlight.title, language)}
+          </h2>
+          <p className="text-sm leading-relaxed text-[#172B29]">
+            {getLocalizedText(highlight.body, language)}
+          </p>
+          <div className="pt-1">
+            <a
+              href={highlight.wormsLinkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#124C48] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39]"
+            >
+              <span>{getLocalizedText(highlight.wormsLinkLabel, language)}</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TransportNetworksCard({
+  section,
+  language,
+}: {
+  section: TransportNetworksSection;
+  language: AppLanguage;
+}) {
+  return (
+    <section className="rounded-3xl border border-[#D0DDD9] bg-white p-6 space-y-5">
+      <div className="space-y-2">
+        <div className="flex items-center gap-2 text-[#124C48]">
+          <TrainFront className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <h2 className="font-display text-lg font-semibold text-[#172B29] sm:text-xl">
+            {getLocalizedText(section.title, language)}
+          </h2>
+        </div>
+        <p className="rounded-2xl bg-[#E7EFEA] px-4 py-3 text-sm font-medium text-[#124C48]">
+          {getLocalizedText(section.wormsHighlight, language)}
+        </p>
+        <p className="text-sm leading-relaxed text-[#475E5B]">
+          {getLocalizedText(section.interNetworkRule, language)}
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {section.networks.map((net) => (
+          <article
+            key={net.code}
+            className={`flex flex-col justify-between rounded-2xl border p-4 ${
+              net.isLocalWorms ? 'border-[#124C48] bg-[#F7F8F4]' : 'border-[#D0DDD9] bg-white'
+            }`}
+          >
+            <div>
+              <p className="text-xs font-bold text-[#39847B]">
+                {net.code}
+                {net.isLocalWorms
+                  ? language === AppLanguage.EN
+                    ? ' · Local network for Worms'
+                    : ' · Verbund für Worms'
+                  : ''}
+              </p>
+              <h3 className="mt-1 font-display text-sm font-semibold text-[#172B29]">
+                {net.fullName}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#475E5B]">
+                {getLocalizedText(net.description, language)}
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#EEF2EC]">
+              <a
+                href={net.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#124C48] px-3 py-1.5 text-xs font-semibold text-[#124C48] transition-colors hover:bg-[#E7EFEA]"
+              >
+                <span>{language === AppLanguage.EN ? `Visit ${net.code}` : `${net.code} öffnen`}</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="space-y-3 pt-2">
+        <h3 className="font-display text-base font-semibold text-[#172B29] sm:text-lg">
+          {getLocalizedText(section.ticketTypesTitle, language)}
+        </h3>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {section.ticketTypes.map((ticket) => (
+            <div
+              key={ticket.id}
+              className="rounded-2xl border border-[#D0DDD9] bg-[#F7F8F4] p-4"
+            >
+              <h4 className="text-sm font-semibold text-[#124C48]">
+                {getLocalizedText(ticket.title, language)}
+              </h4>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475E5B]">
+                {getLocalizedText(ticket.body, language)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function DeutschlandticketCard({
+  section,
+  language,
+}: {
+  section: DeutschlandticketSection;
+  language: AppLanguage;
+}) {
+  return (
+    <section className="rounded-3xl bg-[#124C48] p-6 text-white sm:p-8 space-y-4">
+      <div className="flex items-start gap-3">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#D7F0AC]">
+          <Ticket className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1 space-y-2">
+          <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
+            {getLocalizedText(section.title, language)}
+          </h2>
+          <p className="text-sm leading-relaxed text-white/90 sm:text-base">
+            {getLocalizedText(section.description, language)}
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="rounded-2xl bg-white/10 p-4">
+          <p className="text-xs font-semibold text-[#D7F0AC]">
+            {language === AppLanguage.EN ? 'Until December 31, 2026' : 'Bis 31. Dezember 2026'}
+          </p>
+          <p className="tabular-nums mt-1 font-display text-lg font-bold text-white">
+            {getLocalizedText(section.priceCurrent, language)}
+          </p>
+        </div>
+        <div className="rounded-2xl bg-white/10 p-4">
+          <p className="text-xs font-semibold text-[#D7F0AC]">
+            {language === AppLanguage.EN ? 'From January 1, 2027' : 'Ab 1. Januar 2027'}
+          </p>
+          <p className="tabular-nums mt-1 font-display text-lg font-bold text-white">
+            {getLocalizedText(section.priceFrom2027, language)}
+          </p>
+        </div>
+      </div>
+
+      <div className="space-y-2 text-xs leading-relaxed text-white/90 sm:text-sm">
+        <p>{getLocalizedText(section.validitySummary, language)}</p>
+        <p className="text-[#D7F0AC] font-medium">
+          {getLocalizedText(section.restrictionSummary, language)}
+        </p>
+      </div>
+
+      <div className="pt-1">
+        <a
+          href={section.purchaseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#D7F0AC] px-5 py-2.5 text-sm font-bold text-[#172B29] transition-colors hover:bg-[#c8e892]"
+        >
+          <span>{getLocalizedText(section.ctaLabel, language)}</span>
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function DoctolibHighlightCard({
+  section,
+  language,
+}: {
+  section: DoctolibHighlightSection;
+  language: AppLanguage;
+}) {
+  return (
+    <section className="rounded-3xl border border-[#39847B]/40 bg-[#E7EFEA] p-6 space-y-4">
+      <div className="flex items-start gap-3">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#124C48] text-[#D7F0AC]">
+          <CalendarCheck className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1 space-y-2">
+          <h2 className="font-display text-lg font-semibold text-[#172B29] sm:text-xl">
+            {section.name}
+          </h2>
+          <p className="text-sm leading-relaxed text-[#172B29]">
+            {getLocalizedText(section.description, language)}
+          </p>
+        </div>
+      </div>
+
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {section.searchTopics.map((item) => (
+          <li key={item.en} className="flex items-center gap-2 text-xs font-medium text-[#172B29] sm:text-sm">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#124C48]" aria-hidden="true" />
+            <span>{getLocalizedText(item, language)}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p className="text-xs leading-relaxed text-[#475E5B] sm:text-sm">
+        {getLocalizedText(section.filterDetails, language)}
+      </p>
+
+      <div>
+        <a
+          href={section.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#124C48] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0e3c39]"
+        >
+          <span>{getLocalizedText(section.ctaLabel, language)}</span>
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 export function GuideResourceCard({
   resource,
   language,
@@ -85,6 +337,11 @@ export function GuideResourceCard({
   language: AppLanguage;
 }) {
   const typeLabel = getResourceTypeLabel(resource.type, language);
+  const buttonText = resource.ctaLabel
+    ? getLocalizedText(resource.ctaLabel, language)
+    : language === AppLanguage.EN
+      ? 'Visit website'
+      : 'Website öffnen';
 
   return (
     <article className="flex flex-col justify-between rounded-2xl border border-[#D0DDD9] bg-white p-4 transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#39847B]">
@@ -110,9 +367,9 @@ export function GuideResourceCard({
           href={resource.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border border-[#124C48] bg-white px-4 py-2 text-xs font-semibold text-[#124C48] transition-colors hover:bg-[#E7EFEA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#124C48] whitespace-nowrap"
+          className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border border-[#124C48] bg-white px-3 py-2 text-center text-xs font-semibold text-[#124C48] transition-colors hover:bg-[#E7EFEA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#124C48]"
         >
-          <span>{language === AppLanguage.EN ? 'Visit website' : 'Website öffnen'}</span>
+          <span>{buttonText}</span>
           <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </a>
       </div>
@@ -239,16 +496,16 @@ export function WormsJourneyPlanner({ language }: { language: AppLanguage }) {
       <div>
         <p className="text-xs font-semibold text-[#39847B]">
           {language === AppLanguage.EN
-            ? 'External Google Maps Directions · No API Key Required'
-            : 'Externer Google-Maps-Routenplaner · Ohne API-Key'}
+            ? 'External Google Maps Directions'
+            : 'Externe Google-Maps-Routenplanung'}
         </p>
         <h2 className="mt-1 font-display text-lg font-semibold text-[#172B29] sm:text-xl">
           {language === AppLanguage.EN ? 'Worms Journey Planner' : 'Worms Routenplaner'}
         </h2>
         <p className="mt-1 text-sm text-[#475E5B]">
           {language === AppLanguage.EN
-            ? 'Enter a starting point and destination in Worms, choose your travel mode, and open external directions in Google Maps. No travel times or ticket prices are simulated.'
-            : 'Gib Start und Ziel in Worms ein, wähle die Fortbewegungsart und öffne die Route extern in Google Maps. Es werden keine Fahrzeiten oder Preise erfunden.'}
+            ? 'Enter a starting point and destination in Worms, choose your travel mode and open external directions in Google Maps.'
+            : 'Gib Start und Ziel in Worms ein, wähle die Fortbewegungsart und öffne die Route direkt in Google Maps.'}
         </p>
       </div>
 
@@ -364,7 +621,7 @@ export function GuideEmergencySection({
         <PhoneCall className="h-5 w-5 shrink-0" aria-hidden="true" />
         <h2 className="font-display text-lg font-semibold sm:text-xl">
           {language === AppLanguage.EN
-            ? 'Important Emergency & Medical Numbers'
+            ? 'Important Emergency and Medical Numbers'
             : 'Wichtige Notruf- und Bereitschaftsnummern'}
         </h2>
       </div>
@@ -398,13 +655,13 @@ export function GuideMapsSearchSection({
     <section className="rounded-3xl border border-[#D0DDD9] bg-white p-6 space-y-3">
       <h2 className="font-display text-lg font-semibold text-[#172B29] sm:text-xl">
         {language === AppLanguage.EN
-          ? 'Find Local Places in Worms (External Google Maps Search)'
-          : 'Orte in Worms finden (Externe Google-Maps-Suche)'}
+          ? 'Find Local Places in Worms'
+          : 'Orte in Worms finden'}
       </h2>
       <p className="text-sm text-[#475E5B]">
         {language === AppLanguage.EN
-          ? 'Open pre-filled map searches directly in a new tab without any API key or invented ratings.'
-          : 'Öffne vorbereitete Kartensuchen direkt in einem neuen Tab – ohne API-Key oder erfundene Bewertungen.'}
+          ? 'Open pre-filled Google Maps searches directly in a new tab.'
+          : 'Öffne vorbereitete Google-Maps-Kartensuchen direkt in einem neuen Tab.'}
       </p>
       <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2 lg:grid-cols-3">
         {searches.map((item) => {
@@ -447,7 +704,7 @@ export function GuideVocabularySection({
         </h2>
         <p className="mt-1 text-sm text-[#475E5B]">
           {language === AppLanguage.EN
-            ? 'Key terms you will see on forms, contracts, and signs in Germany.'
+            ? 'Key terms you will see on forms, contracts and signs in Germany.'
             : 'Zentrale Begriffe für Formulare, Verträge und Schilder im Alltag.'}
         </p>
       </div>
@@ -533,13 +790,13 @@ export function GuideRecommendedProducts({
         <div>
           <p className="text-xs font-semibold text-[#39847B]">
             {language === AppLanguage.EN
-              ? 'Illustrative Starter Shop · No Real Transactions'
-              : 'Illustrativer Starter-Shop · Keine echten Käufe'}
+              ? 'WelcomeMate Shop · Starter Packages and Services'
+              : 'WelcomeMate Shop · Starter-Pakete und Services'}
           </p>
           <h2 className="mt-1 font-display text-lg font-semibold text-[#172B29] sm:text-xl">
             {language === AppLanguage.EN
-              ? 'Relevant Starter Items from WelcomeMate Shop'
-              : 'Passende Starter-Artikel aus dem WelcomeMate-Shop'}
+              ? 'Relevant Items and Services for This Topic'
+              : 'Passende Artikel und Services zu diesem Thema'}
           </h2>
         </div>
         <button
@@ -555,48 +812,91 @@ export function GuideRecommendedProducts({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => {
           const qty = uiState.basketQuantities[product.id] ?? 0;
+          const externalAction =
+            product.primaryExternalAction ??
+            (product.externalProviders && product.externalProviders.length > 0
+              ? {
+                  url: product.externalProviders[0].url,
+                  label: product.externalProviders[0].ctaLabel,
+                }
+              : null);
+
           return (
             <article
               key={product.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#D0DDD9] bg-white p-4"
+              className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#D0DDD9] bg-white"
             >
               <div>
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2EC] text-[#124C48]">
-                    <ProductIcon productId={product.id} className="h-5 w-5" />
-                  </span>
-                  <p className="text-xs font-semibold text-[#39847B]">
-                    {getLocalizedText(product.badge, language)}
+                {product.imageUrl && (
+                  <div className="h-36 w-full overflow-hidden border-b border-[#EEF2EC] bg-[#EEF2EC]">
+                    <ResilientImage
+                      src={product.imageUrl}
+                      alt={getLocalizedText(product.title, language)}
+                      className="h-full w-full object-cover"
+                      fallbackTitle={getLocalizedText(product.title, language)}
+                    />
+                  </div>
+                )}
+                <div className="p-4">
+                  <div className="flex items-center gap-3">
+                    {!product.imageUrl && (
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2EC] text-[#124C48]">
+                        <ProductIcon productId={product.id} className="h-5 w-5" />
+                      </span>
+                    )}
+                    <p className="text-xs font-semibold text-[#39847B]">
+                      {getProductKindLabel(product.productKind, language)} ·{' '}
+                      {getLocalizedText(product.paymentTypeLabel, language)}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/product/${product.id}`)}
+                    className="mt-2.5 text-left text-sm font-semibold text-[#172B29] hover:text-[#124C48]"
+                  >
+                    {getLocalizedText(product.title, language)}
+                  </button>
+                  <p className="mt-1 text-xs text-[#475E5B]">
+                    {getLocalizedText(product.summary, language)}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => navigate(`/product/${product.id}`)}
-                  className="mt-3 text-left text-sm font-semibold text-[#172B29] hover:text-[#124C48]"
-                >
-                  {getLocalizedText(product.title, language)}
-                </button>
-                <p className="mt-1 text-xs text-[#475E5B]">
-                  {getLocalizedText(product.summary, language)}
-                </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between gap-2 pt-3 border-t border-[#EEF2EC]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF2EC] px-4 py-3">
                 <span className="tabular-nums text-sm font-bold text-[#124C48]">
                   {formatEur(product.priceEur)}
+                  {product.billingFrequency === 'monthly'
+                    ? language === AppLanguage.EN
+                      ? ' / mo'
+                      : ' / Monat'
+                    : ''}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => addToBasket(product.id)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
-                >
-                  <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    {qty > 0
-                      ? `${getLocalizedText(UiCopy.addedToBasketCta, language)} (${qty})`
-                      : getLocalizedText(UiCopy.addToBasketCta, language)}
-                  </span>
-                </button>
+                {product.isAddableToBasket ? (
+                  <button
+                    type="button"
+                    onClick={() => addToBasket(product.id)}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39] whitespace-nowrap"
+                  >
+                    <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      {qty > 0
+                        ? `${getLocalizedText(UiCopy.addedToBasketCta, language)} (${qty})`
+                        : getLocalizedText(UiCopy.addToBasketCta, language)}
+                    </span>
+                  </button>
+                ) : (
+                  externalAction && (
+                    <a
+                      href={externalAction.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#124C48] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0e3c39]"
+                    >
+                      <span>{getLocalizedText(externalAction.label, language)}</span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  )
+                )}
               </div>
             </article>
           );

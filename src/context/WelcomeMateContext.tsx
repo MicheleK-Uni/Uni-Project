@@ -28,7 +28,8 @@ function loadInitialState(): WelcomeMateUiState {
     const basketQuantities: Record<string, number> = {};
     if (parsed.basketQuantities && typeof parsed.basketQuantities === 'object') {
       for (const [k, v] of Object.entries(parsed.basketQuantities)) {
-        if (typeof v === 'number' && Number.isInteger(v) && v > 0) {
+        const product = WelcomeMateCatalog.starterProducts.find((p) => p.id === k);
+        if (product?.isAddableToBasket && typeof v === 'number' && Number.isInteger(v) && v > 0) {
           basketQuantities[k] = v;
         }
       }
@@ -126,12 +127,15 @@ export function WelcomeMateProvider({ children }: { children: React.ReactNode })
   }, []);
 
   const addToBasket = useCallback((productId: string) => {
+    const product = WelcomeMateCatalog.starterProducts.find((p) => p.id === productId);
+    if (!product || !product.isAddableToBasket) return;
+
     setUiState((prev) => {
       const currentQty = prev.basketQuantities[productId] ?? 0;
       const msg =
         prev.language === AppLanguage.EN
-          ? 'Added illustrative item to basket'
-          : 'Beispiel-Artikel in den Warenkorb gelegt';
+          ? 'Added item to basket'
+          : 'Artikel in den Warenkorb gelegt';
       setToastMessage(msg);
       return {
         ...prev,
@@ -199,7 +203,7 @@ export function WelcomeMateProvider({ children }: { children: React.ReactNode })
 
   const placeSimulatedOrder = useCallback(() => {
     const code = (Math.abs(Date.now()) % 90000) + 10000;
-    const orderRef = `WM-SIM-${code}`;
+    const orderRef = `WM-${code}`;
     setUiState((prev) => ({
       ...prev,
       basketQuantities: {},

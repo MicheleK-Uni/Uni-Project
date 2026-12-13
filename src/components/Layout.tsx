@@ -3,8 +3,8 @@ import {
   ArrowLeft,
   BookOpen,
   CheckSquare,
+  HelpCircle,
   Home,
-  Info,
   MapPin,
   ShoppingBag,
   ShoppingCart,
@@ -34,7 +34,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     if (p === '/journey') return getLocalizedText(UiCopy.navJourney, lang);
     if (p === '/shop' || p.startsWith('/product/')) return getLocalizedText(UiCopy.navShop, lang);
     if (p === '/basket') return getLocalizedText(UiCopy.navBasket, lang);
-    if (p === '/checkout') return lang === AppLanguage.EN ? 'Simulated Checkout' : 'Simulierter Checkout';
+    if (p === '/checkout') return lang === AppLanguage.EN ? 'Checkout Summary' : 'Checkout-Übersicht';
     if (p === '/order-confirmation') return lang === AppLanguage.EN ? 'Order Confirmation' : 'Bestellbestätigung';
     if (p === '/about') return getLocalizedText(UiCopy.navAbout, lang);
     return null;
@@ -109,7 +109,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          {/* Zone 3: Language Switch, About & Basket */}
+          {/* Zone 3: Language Switch, Support/FAQ & Basket */}
           <div className="flex items-center gap-2.5 shrink-0">
             <div
               className="inline-flex items-center rounded-full border border-[#D0DDD9] bg-[#EEF2EC] p-0.5"
@@ -141,7 +141,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-label={getLocalizedText(UiCopy.navAbout, lang)}
               title={getLocalizedText(UiCopy.navAbout, lang)}
             >
-              <Info className="h-5 w-5" aria-hidden="true" />
+              <HelpCircle className="h-5 w-5" aria-hidden="true" />
             </Link>
 
             <Link
@@ -150,7 +150,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-label={getLocalizedText(UiCopy.navBasket, lang)}
             >
               <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">{getLocalizedText(UiCopy.navShop, lang) === 'Shop' && lang === AppLanguage.EN ? 'Basket' : 'Warenkorb'}</span>
+              <span className="hidden sm:inline">{lang === AppLanguage.EN ? 'Basket' : 'Warenkorb'}</span>
               {totalBasketItems > 0 && (
                 <span className="tabular-nums rounded-full bg-[#D7F0AC] px-1.5 py-0.5 text-[11px] font-bold text-[#172B29]">
                   {totalBasketItems}

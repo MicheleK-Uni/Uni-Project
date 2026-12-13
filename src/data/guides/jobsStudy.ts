@@ -3,15 +3,9 @@ import type { GuideCategoryDetail } from '../../types/guides';
 export const jobsStudyGuide: GuideCategoryDetail = {
   id: 'jobs-study',
   introduction: {
-    en: 'Whether you are starting a degree at Hochschule Worms or stepping into the regional job market, knowing where to find campus support, libraries, German language courses, and student or professional job portals helps you build momentum and community.',
-    de: 'Ob Studienstart an der Hochschule Worms oder Berufseinstieg in der Region: Wer Hochschulservices, Bibliotheken, Deutschkurse und Jobportale kennt, findet leichter Anschluss und Perspektiven.',
+    en: 'Whether you are starting a degree at Hochschule Worms or stepping into the regional job market, knowing where to find campus support, libraries, German language courses and student or professional job portals helps you build momentum and community. Always verify work permissions directly on your residence permit and via official Federal Employment Agency and Ausländerbehörde guidance.',
+    de: 'Ob Studienstart an der Hochschule Worms oder Berufseinstieg in der Region: Wer Hochschulservices, Bibliotheken, Deutschkurse und Jobportale kennt, findet leichter Anschluss und Perspektiven. Prüfe persönliche Arbeitsrechte stets direkt in deinem Aufenthaltstitel sowie bei Arbeitsagentur und Ausländerbehörde.',
   },
-  importantNotices: [
-    {
-      en: 'Legal notice: WelcomeMate does not invent or interpret employment eligibility rules or allowed working hours for international students. Always verify work permissions directly on your residence permit and via official Federal Employment Agency / Ausländerbehörde guidance.',
-      de: 'Rechtlicher Hinweis: WelcomeMate erfindet keine Beschäftigungsregeln oder zulässigen Arbeitszeiten für internationale Studierende. Prüfe Arbeitsrechte stets direkt in deinem Aufenthaltstitel sowie bei Arbeitsagentur und Ausländerbehörde.',
-    },
-  ],
   topics: [
     {
       id: 'studying-hs-worms',
@@ -20,7 +14,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
         de: 'Studieren an der Hochschule Worms',
       },
       body: {
-        en: 'Hochschule Worms (University of Applied Sciences) offers degree programs in Computer Science, Tourism & Travel Management, and Business Sciences with an international campus atmosphere in the heart of Worms.',
+        en: 'Hochschule Worms (University of Applied Sciences) offers degree programs in Computer Science, Tourism and Travel Management and Business Sciences with an international campus atmosphere in the heart of Worms.',
         de: 'Die Hochschule Worms bietet praxisorientierte Studiengänge in Informatik, Touristik/Verkehrswesen sowie Wirtschaftswissenschaften auf einem kompakten, internationalen Campus.',
       },
     },
@@ -31,7 +25,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
         de: 'Hochschulservices nutzen',
       },
       body: {
-        en: 'The International Center supports exchange and degree-seeking students with orientation, buddy programs, and campus onboarding. The MyCampusApp provides mobile access to schedules, campus news, and cafeteria menus.',
+        en: 'The International Center supports exchange and degree-seeking students with orientation, buddy programs and campus onboarding. The MyCampusApp provides mobile access to schedules, campus news and cafeteria menus.',
         de: 'Das International Center unterstützt internationale Studierende bei Orientierung und Einstieg. Über die MyCampusApp lassen sich Stundenpläne, Neuigkeiten und Campus-Infos mobil abrufen.',
       },
     },
@@ -42,18 +36,18 @@ export const jobsStudyGuide: GuideCategoryDetail = {
         de: 'Bibliotheken und Lernorte',
       },
       body: {
-        en: 'Students can use the Hochschule Worms University Library for academic literature, quiet reading desks, and digital databases. In addition, Worms City Library (Stadtbibliothek Worms) offers public study rooms, books, and language-learning materials.',
+        en: 'Students can use the Hochschule Worms University Library for academic literature, quiet reading desks and digital databases. In addition, Worms City Library (Stadtbibliothek Worms) offers public study rooms, books and language-learning materials.',
         de: 'Die Hochschulbibliothek bietet Fachliteratur, ruhige Lernplätze und digitale Datenbanken. Darüber hinaus stellt die Stadtbibliothek Worms Arbeitsplätze und Medien für alle Einwohner bereit.',
       },
     },
     {
       id: 'student-jobs',
       title: {
-        en: 'Finding student jobs (Minijob & Werkstudent)',
-        de: 'Studierendenjobs (Minijob & Werkstudent)',
+        en: 'Finding student jobs (Minijob and Werkstudent)',
+        de: 'Studierendenjobs (Minijob und Werkstudent)',
       },
       body: {
-        en: 'Common student employment formats in Germany include Minijobs (marginal part-time work) and Werkstudent positions (degree-related part-time roles). Applications usually require a German-style CV (Lebenslauf), cover letter (Anschreiben), enrollment certificate, and valid work authorization.',
+        en: 'Common student employment formats in Germany include Minijobs (marginal part-time work) and Werkstudent positions (degree-related part-time roles). Applications usually require a German-style CV (Lebenslauf), cover letter (Anschreiben), enrollment certificate and valid work authorization.',
         de: 'Typische Modelle sind Minijobs und Werkstudententätigkeiten. Für Bewerbungen werden meist ein deutscher Lebenslauf, ein Anschreiben, die Immatrikulationsbescheinigung sowie eine gültige Arbeitserlaubnis benötigt.',
       },
     },
@@ -75,7 +69,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
         de: 'Deutsch lernen',
       },
       body: {
-        en: 'Even if your study program or workplace runs in English, learning everyday German dramatically improves housing searches, doctor visits, and social life. Free self-paced courses like Deutsche Welle (DW Learn German) pair well with campus language classes or local VHS courses.',
+        en: 'Even if your study program or workplace runs in English, learning everyday German dramatically improves housing searches, doctor visits and social life. Free self-paced courses like Deutsche Welle (DW Learn German) pair well with campus language classes or local VHS courses.',
         de: 'Auch bei englischsprachigen Studiengängen oder Jobs erleichtern Deutschkenntnisse Wohnungssuche, Arztbesuche und Alltag. Kostenlose Angebote wie Deutsche Welle (DW Learn German) ergänzen Hochschul- und Sprachkurse.',
       },
     },
@@ -86,14 +80,14 @@ export const jobsStudyGuide: GuideCategoryDetail = {
         de: 'Kontakte knüpfen und Aktivitäten',
       },
       body: {
-        en: 'Join student clubs, campus sports, International Center events, language tandems, or community volunteering in Worms to meet locals and fellow newcomers.',
+        en: 'Join student clubs, campus sports, International Center events, language tandems or community volunteering in Worms to meet locals and fellow newcomers.',
         de: 'Studierendeninitiativen, Hochschulsport, Events des International Center oder Sprachtandems sind ideale Wege, um in Worms neue Kontakte zu knüpfen.',
       },
     },
   ],
   steps: [
     {
-      title: { en: 'Activate your campus & library access', de: 'Campus- und Bibliothekszugang aktivieren' },
+      title: { en: 'Activate your campus and library access', de: 'Campus- und Bibliothekszugang aktivieren' },
       description: {
         en: 'Download MyCampusApp and check opening and borrowing rules for the University Library and City Library.',
         de: 'Lade die MyCampusApp herunter und informiere dich über Nutzung der Hochschul- und Stadtbibliothek.',
@@ -102,7 +96,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
     {
       title: { en: 'Build a German-format CV', de: 'Deutschen Lebenslauf erstellen' },
       description: {
-        en: 'Prepare a structured 1–2 page Lebenslauf and check job eligibility rules on your permit.',
+        en: 'Prepare a structured 1 to 2 page Lebenslauf and check job eligibility rules on your permit.',
         de: 'Erstelle einen übersichtlichen Lebenslauf und prüfe deine Arbeitserlaubnis im Aufenthaltstitel.',
       },
     },
@@ -115,14 +109,14 @@ export const jobsStudyGuide: GuideCategoryDetail = {
     },
   ],
   checklistTitle: {
-    en: 'Interactive Study & Career Checklist',
-    de: 'Interaktive Checkliste: Job, Studium & Integration',
+    en: 'Interactive Study and Career Checklist',
+    de: 'Interaktive Checkliste: Job, Studium und Integration',
   },
   checklist: [
     {
       id: 'job_chk_1',
       text: {
-        en: 'Bookmark Hochschule Worms International Center & University Library portals',
+        en: 'Bookmark Hochschule Worms International Center and University Library portals',
         de: 'International Center und Hochschulbibliothek der Hochschule Worms speichern',
       },
     },
@@ -176,7 +170,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
       name: 'University Library',
       url: 'https://www.hs-worms.de/hochschulbibliothek/',
       description: {
-        en: 'Academic library services, catalogs, and campus study spaces.',
+        en: 'Academic library services, catalogs and campus study spaces.',
         de: 'Hochschulbibliothek, Kataloge und Arbeitsplätze am Campus.',
       },
       type: 'university_service',
@@ -220,7 +214,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
       name: 'Indeed',
       url: 'https://de.indeed.com/',
       description: {
-        en: 'Job search aggregator covering part-time, working student, and full-time listings.',
+        en: 'Job search aggregator covering part-time, working student and full-time listings.',
         de: 'Stellenportal für Nebenjobs, Werkstudentenstellen und Vollzeitberufe.',
       },
       type: 'commercial_provider',
@@ -242,7 +236,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
       name: 'Stepstone',
       url: 'https://www.stepstone.de/',
       description: {
-        en: 'German career portal for internships, graduates, and experienced professionals.',
+        en: 'German career portal for internships, graduates and experienced professionals.',
         de: 'Deutsches Karriereportal für Praktika, Einsteiger und Fachkräfte.',
       },
       type: 'commercial_provider',
@@ -253,7 +247,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
       name: 'Make it in Germany',
       url: 'https://www.make-it-in-germany.com/en/',
       description: {
-        en: 'Official federal portal on working, recognition of qualifications, and careers in Germany.',
+        en: 'Official federal portal on working, recognition of qualifications and careers in Germany.',
         de: 'Offizielles Portal der Bundesregierung rund um Arbeiten und Karriere in Deutschland.',
       },
       type: 'official_government',
@@ -264,7 +258,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
       name: 'German language learning - Deutsche Welle',
       url: 'https://learngerman.dw.com/',
       description: {
-        en: 'Free German courses from A1 to C1 provided by Germany’s public international broadcaster.',
+        en: 'Free German courses from A1 to C1 provided by Germany public international broadcaster.',
         de: 'Kostenlose Deutschkurse von A1 bis C1 der Deutschen Welle.',
       },
       type: 'official_government',
@@ -295,11 +289,11 @@ export const jobsStudyGuide: GuideCategoryDetail = {
   ],
   practicalTips: [
     {
-      en: 'Keep your Immatrikulationsbescheinigung (enrollment certificate) saved as a PDF—employers request it for every Werkstudent contract.',
-      de: 'Halte deine Immatrikulationsbescheinigung als PDF bereit – sie wird für Werkstudentenverträge benötigt.',
+      en: 'Keep your Immatrikulationsbescheinigung (enrollment certificate) saved as a PDF, because employers request it for every Werkstudent contract.',
+      de: 'Halte deine Immatrikulationsbescheinigung als PDF bereit. Sie wird für Werkstudentenverträge benötigt.',
     },
     {
-      en: 'Include your Worms location and nearby cities like Mannheim, Ludwigshafen, or Mainz when searching for internships.',
+      en: 'Include your Worms location and nearby cities like Mannheim, Ludwigshafen or Mainz when searching for internships.',
       de: 'Erweitere deine Praktikums- oder Werkstudentensuche ruhig auf Mannheim, Ludwigshafen oder Mainz.',
     },
   ],
@@ -342,14 +336,14 @@ export const jobsStudyGuide: GuideCategoryDetail = {
     {
       term: 'Sprachkurs',
       explanation: {
-        en: 'Structured language course (e.g., German A1–C1 or integration course).',
-        de: 'Sprachkurs, z. B. Deutschkurs auf Niveau A1–C1.',
+        en: 'Structured language course, such as German A1 to C1 or integration courses.',
+        de: 'Sprachkurs, z. B. Deutschkurs auf Niveau A1 bis C1.',
       },
     },
   ],
   wormsLocalInfo: {
     title: {
-      en: 'Studying & working from Worms',
+      en: 'Studying and working from Worms',
       de: 'Studium und Berufseinstieg ab Worms',
     },
     summary: {
@@ -358,7 +352,7 @@ export const jobsStudyGuide: GuideCategoryDetail = {
     },
     highlights: [
       {
-        en: 'Explore campus libraries, city library quiet rooms, and language schools using the Maps buttons below.',
+        en: 'Explore campus libraries, city library quiet rooms and language schools using the Maps buttons below.',
         de: 'Finde Bibliotheken, Lernräume, Sprachschulen und Coworking-Orte direkt über die Suchbuttons unten.',
       },
     ],
@@ -385,5 +379,5 @@ export const jobsStudyGuide: GuideCategoryDetail = {
       },
     },
   ],
-  recommendedProductIds: ['admin-organizer', 'worms-rain-kit'],
+  recommendedProductIds: ['translation-interpreting-service', 'admin-organizer', 'worms-rain-kit'],
 };

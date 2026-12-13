@@ -1,6 +1,8 @@
 import { ArrowLeft, CheckCircle2, Lightbulb, MapPin } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
+  DeutschlandticketCard,
+  DoctolibHighlightCard,
   GuideChecklistSection,
   GuideEmergencySection,
   GuideFaqSection,
@@ -8,10 +10,11 @@ import {
   GuideRecommendedProducts,
   GuideResourceCard,
   GuideVocabularySection,
+  TransportNetworksCard,
+  WohnungsgeberHighlightCard,
   WormsJourneyPlanner,
 } from '../components/GuideHubComponents';
 import { GuideCategoryIcon } from '../components/Icons';
-import { AcademicNoticeBanner } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { guideDetailsById } from '../data/guides';
 import { UiCopy } from '../data/stringsCatalog';
@@ -46,7 +49,7 @@ export function GuideDetailPage() {
         </button>
 
         <p className="text-xs font-semibold text-[#39847B]">
-          {getLocalizedText(UiCopy.prototypeBadge, lang)}
+          {getLocalizedText(UiCopy.citySubtitle, lang)}
         </p>
       </div>
 
@@ -70,23 +73,29 @@ export function GuideDetailPage() {
         </div>
       </section>
 
-      {/* Academic Disclaimer & Category Important Notices */}
-      <div className="space-y-3">
-        <AcademicNoticeBanner
-          text={
-            lang === AppLanguage.EN
-              ? 'Academic prototype notice: WelcomeMate Germany is an independent Master’s research prototype, not an official municipal or government service. External links open third-party websites in a new tab.'
-              : 'Akademischer Hinweis: WelcomeMate Deutschland ist ein unabhängiger Master-Forschungsprototyp und kein offizieller Behördendienst. Externe Links öffnen in einem neuen Tab.'
-          }
-        />
-        {detail.importantNotices?.map((notice, index) => (
-          <AcademicNoticeBanner key={index} text={getLocalizedText(notice, lang)} />
-        ))}
-      </div>
+      {/* Wohnungsgeberbestätigung Highlight (Housing & Documents) */}
+      {detail.wohnungsgeberHighlight && (
+        <WohnungsgeberHighlightCard highlight={detail.wohnungsgeberHighlight} language={lang} />
+      )}
+
+      {/* Doctolib Highlight (Health) */}
+      {detail.doctolibHighlight && (
+        <DoctolibHighlightCard section={detail.doctolibHighlight} language={lang} />
+      )}
 
       {/* Emergency Numbers (Health Category) */}
       {detail.emergencyNumbers && detail.emergencyNumbers.length > 0 && (
         <GuideEmergencySection numbers={detail.emergencyNumbers} language={lang} />
+      )}
+
+      {/* Transport Networks & Ticket Types (Transport Category) */}
+      {detail.transportNetworksSection && (
+        <TransportNetworksCard section={detail.transportNetworksSection} language={lang} />
+      )}
+
+      {/* Deutschlandticket Highlight (Transport Category) */}
+      {detail.deutschlandticketSection && (
+        <DeutschlandticketCard section={detail.deutschlandticketSection} language={lang} />
       )}
 
       {/* Worms Journey Planner (Transport Category) */}
@@ -151,13 +160,13 @@ export function GuideDetailPage() {
         <div>
           <h2 className="font-display text-xl font-semibold text-[#172B29] sm:text-2xl">
             {lang === AppLanguage.EN
-              ? 'Useful Websites & Official Portals'
-              : 'Nützliche Websites & offizielle Portale'}
+              ? 'Useful Websites and Official Portals'
+              : 'Nützliche Websites und offizielle Portale'}
           </h2>
           <p className="mt-1 text-sm text-[#475E5B]">
             {lang === AppLanguage.EN
-              ? 'Resources are clearly labeled as official government sources, university services, local Worms services, or commercial providers. All links open safely in a new tab.'
-              : 'Alle Quellen sind klar nach Behörden, Hochschulservices, lokalen Diensten und kommerziellen Anbietern unterschieden und öffnen sicher in einem neuen Tab.'}
+              ? 'Resources are labeled as official government sources, university services, local Worms services or commercial providers. All links open in a new tab.'
+              : 'Alle Quellen sind klar nach Behörden, Hochschulservices, lokalen Diensten und kommerziellen Anbietern unterschieden und öffnen in einem neuen Tab.'}
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -217,7 +226,7 @@ export function GuideDetailPage() {
       {/* German Vocabulary Explained */}
       <GuideVocabularySection vocabulary={detail.vocabulary} language={lang} />
 
-      {/* Relevant Starter Products from Existing WelcomeMate Shop */}
+      {/* Relevant Starter Products & Services from WelcomeMate Shop */}
       <GuideRecommendedProducts productIds={detail.recommendedProductIds} language={lang} />
 
       {/* Category-Specific FAQs */}

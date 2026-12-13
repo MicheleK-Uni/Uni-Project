@@ -3,15 +3,9 @@ import type { GuideCategoryDetail } from '../../types/guides';
 export const utilitiesGuide: GuideCategoryDetail = {
   id: 'utilities',
   introduction: {
-    en: 'Setting up a German mobile number, home broadband internet, electricity, and household broadcasting registration involves longer contract durations and cancellation rules than in many countries. This guide explains the essentials before you sign.',
-    de: 'Beim Einrichten von Mobilfunk, Internet, Strom und Rundfunkbeitrag gelten in Deutschland oft feste Vertragslaufzeiten und Kündigungsfristen. Dieser Ratgeber erklärt die wichtigsten Grundlagen vor Vertragsabschluss.',
+    en: 'Setting up a German mobile number, home broadband internet, electricity and household broadcasting registration involves clear contract durations and cancellation rules. Providers listed below are neutral examples, so always review official contract summaries before signing.',
+    de: 'Beim Einrichten von Mobilfunk, Internet, Strom und Rundfunkbeitrag gelten in Deutschland oft feste Vertragslaufzeiten und Kündigungsfristen. Die genannten Anbieter dienen als neutrale Beispiele; prüfe vor Vertragsabschluss stets die offiziellen Vertragszusammenfassungen.',
   },
-  importantNotices: [
-    {
-      en: 'Neutrality notice: WelcomeMate does not invent current mobile or energy tariffs/prices and does not recommend one provider over another. Always compare official provider contract summaries.',
-      de: 'Neutraler Hinweis: WelcomeMate erfindet keine aktuellen Tarife oder Preise und empfiehlt keinen Anbieter bevorzugt. Prüfe stets die offiziellen Vertragszusammenfassungen.',
-    },
-  ],
   topics: [
     {
       id: 'german-sim',
@@ -20,7 +14,7 @@ export const utilitiesGuide: GuideCategoryDetail = {
         de: 'Deutsche SIM-Karte erhalten',
       },
       body: {
-        en: 'By German law, activating any German SIM card requires identity verification (passport/ID check in-store, online VideoIdent, or at a post office). Keep your passport and German residential address ready when registering.',
+        en: 'By German law, activating any German SIM card requires identity verification (passport or ID check in-store, online VideoIdent or at a post office). Keep your passport and German residential address ready when registering.',
         de: 'Für die Aktivierung jeder deutschen SIM-Karte ist gesetzlich eine Identitätsprüfung erforderlich (im Shop, per VideoIdent oder PostIdent). Halte dafür Reisepass und deutsche Adresse bereit.',
       },
     },
@@ -31,18 +25,18 @@ export const utilitiesGuide: GuideCategoryDetail = {
         de: 'Prepaid vs. Laufzeitvertrag',
       },
       body: {
-        en: 'Prepaid SIM cards can be topped up flexibly without long-term commitment and are convenient right after arrival before you have a German bank account. Postpaid mobile contracts (Laufzeitvertrag) typically require a German IBAN, address registration, and may run for 12 or 24 months.',
+        en: 'Prepaid SIM cards can be topped up flexibly without long-term commitment and are convenient right after arrival before you have a German bank account. Postpaid mobile contracts (Laufzeitvertrag) typically require a German IBAN, address registration and may run for 12 or 24 months.',
         de: 'Prepaid-Tarife lassen sich flexibel ohne lange Bindung aufladen und eignen sich direkt nach der Ankunft. Laufzeitverträge erfordern meist ein deutsches Konto, Meldeadresse und binden oft für 12 oder 24 Monate.',
       },
     },
     {
       id: 'internet-contracts',
       title: {
-        en: 'Internet contracts (DSL, Kabel, Glasfaser)',
+        en: 'Internet contracts (DSL, Kabel and Glasfaser)',
         de: 'Internetverträge für die Wohnung',
       },
       body: {
-        en: 'In shared flats (WGs) and dorms, internet is often already arranged. When renting your own apartment, you choose a broadband plan (DSL, cable, or fiber depending on building availability) and wait for technician activation. Check if your building uses a TAE phone socket or coaxial cable outlet.',
+        en: 'In shared flats (WGs) and dorms, internet is often already arranged. When renting your own apartment, you choose a broadband plan (DSL, cable or fiber depending on building availability) and wait for technician activation. Check if your building uses a TAE phone socket or coaxial cable outlet.',
         de: 'In WGs oder Wohnheimen ist Internet oft bereits vorhanden. In einer eigenen Wohnung wählst du je nach Anschlussart (DSL, Kabel oder Glasfaser) einen Tarif und vereinbarst einen Freischalttermin.',
       },
     },
@@ -53,7 +47,7 @@ export const utilitiesGuide: GuideCategoryDetail = {
         de: 'Stromvertrag anmelden',
       },
       body: {
-        en: 'If electricity is not included in your Warmmiete, you select an electricity supplier using your apartment’s meter number (Zählernummer) and meter reading (Zählerstand) on move-in day. Otherwise, the local basic supplier (Grundversorger, such as EWR in Worms) supplies power automatically under default terms.',
+        en: 'If electricity is not included in your Warmmiete, you select an electricity supplier using your apartment meter number (Zählernummer) and meter reading (Zählerstand) on move-in day. Otherwise, the local basic supplier (Grundversorger, such as EWR in Worms) supplies power automatically under default terms.',
         de: 'Ist Strom nicht in der Warmmiete enthalten, schließt du mit Zählernummer und Zählerstand am Einzugstag einen Stromvertrag ab. Andernfalls greift zunächst die örtliche Grundversorgung (in Worms z. B. über EWR).',
       },
     },
@@ -75,8 +69,8 @@ export const utilitiesGuide: GuideCategoryDetail = {
         de: 'Laufzeit und Kündigungsfristen',
       },
       body: {
-        en: 'Always inspect minimum contract duration (Mindestlaufzeit) and notice period (Kündigungsfrist) in the standardized contract summary before signing. Under German consumer law, after an initial fixed term expires, contracts generally renew monthly with a 1-month notice period—always check your exact terms.',
-        de: 'Prüfe vor Unterschrift immer Mindestlaufzeit und Kündigungsfrist in der Vertragszusammenfassung. Nach Ablauf einer Erstlaufzeit verlängern sich Verträge in der Regel auf unbestimmte Zeit mit kurzer Kündigungsfrist – lies stets die genauen Bedingungen.',
+        en: 'Always inspect minimum contract duration (Mindestlaufzeit) and notice period (Kündigungsfrist) in the standardized contract summary before signing. Under German consumer law, after an initial fixed term expires, contracts generally renew monthly with a 1-month notice period, so always check your exact terms.',
+        de: 'Prüfe vor Unterschrift immer Mindestlaufzeit und Kündigungsfrist in der Vertragszusammenfassung. Nach Ablauf einer Erstlaufzeit verlängern sich Verträge in der Regel auf unbestimmte Zeit mit kurzer Kündigungsfrist. Lies stets die genauen Bedingungen.',
       },
     },
     {
@@ -95,7 +89,7 @@ export const utilitiesGuide: GuideCategoryDetail = {
     {
       title: { en: 'Check what your rent already includes', de: 'Prüfen, was in der Miete enthalten ist' },
       description: {
-        en: 'Ask your landlord or WG whether internet, electricity, and Rundfunkbeitrag are already covered.',
+        en: 'Ask your landlord or WG whether internet, electricity and Rundfunkbeitrag are already covered.',
         de: 'Kläre mit Vermietenden oder WG, ob Internet, Strom und Rundfunkbeitrag schon geregelt sind.',
       },
     },
@@ -109,21 +103,21 @@ export const utilitiesGuide: GuideCategoryDetail = {
     {
       title: { en: 'Set calendar reminders for contract notices', de: 'Kündigungsfristen im Kalender notieren' },
       description: {
-        en: 'Note contract start dates and notice periods in case you move or graduate.',
+        en: 'Track contract start dates and notice periods in case you move or graduate.',
         de: 'Notiere Vertragsbeginn und Kündigungsfristen für eventuelle Umzüge.',
       },
     },
   ],
   checklistTitle: {
-    en: 'Interactive Connectivity & Utilities Checklist',
-    de: 'Interaktive Checkliste: Mobilfunk, Internet & Energie',
+    en: 'Interactive Connectivity and Utilities Checklist',
+    de: 'Interaktive Checkliste: Mobilfunk, Internet und Energie',
   },
   checklist: [
     {
       id: 'util_chk_1',
       text: {
-        en: 'Verify Type F / Europlug power adapters for your laptop and phone chargers',
-        de: 'Passende Schuko-/Eurostecker-Adapter für Laptop und Ladegeräte prüfen',
+        en: 'Verify Type F and Europlug power adapters for your laptop and phone chargers',
+        de: 'Passende Schuko- und Eurostecker-Adapter für Laptop und Ladegeräte prüfen',
       },
     },
     {
@@ -136,37 +130,37 @@ export const utilitiesGuide: GuideCategoryDetail = {
     {
       id: 'util_chk_3',
       text: {
-        en: 'Record electricity meter number & reading on move-in day if renting independently',
+        en: 'Record electricity meter number and reading on move-in day if renting independently',
         de: 'Bei eigener Wohnung Zählernummer und Zählerstand am Einzugstag notieren',
       },
     },
     {
       id: 'util_chk_4',
       text: {
-        en: 'Coordinate household Rundfunkbeitrag registration (or share WG Beitragsnummer)',
-        de: 'Rundfunkbeitrag für die Wohnung anmelden (oder WG-Beitragsnummer abstimmen)',
+        en: 'Coordinate household Rundfunkbeitrag registration or share your WG Beitragsnummer',
+        de: 'Rundfunkbeitrag für die Wohnung anmelden oder WG-Beitragsnummer abstimmen',
       },
     },
   ],
   resources: [
     {
       id: 'telekom',
-      name: 'Telekom',
-      url: 'https://www.telekom.de/',
+      name: 'Telekom MagentaEINS',
+      url: 'https://www.telekom.de/shop/optionen/mobilfunk-optionen/magenta-eins-vertragsvorteil',
       description: {
-        en: 'Neutral example: telecommunications provider for mobile and home internet.',
-        de: 'Neutrales Beispiel: Anbieter für Mobilfunk und Festnetz-Internet.',
+        en: 'Combined home internet, landline and mobile options from Deutsche Telekom.',
+        de: 'Kombi-Angebote für Festnetz-Internet, Telefon und Mobilfunk der Deutschen Telekom.',
       },
       type: 'commercial_provider',
       icon: 'wifi',
     },
     {
       id: 'vodafone',
-      name: 'Vodafone',
-      url: 'https://www.vodafone.de/',
+      name: 'Vodafone Kombi',
+      url: 'https://www.vodafone.de/privat/vodafonekombi.html',
       description: {
-        en: 'Neutral example: mobile, cable, and broadband provider.',
-        de: 'Neutrales Beispiel: Anbieter für Mobilfunk und Kabel-Internet.',
+        en: 'Combined mobile, cable and broadband packages from Vodafone.',
+        de: 'Kombi-Pakete für Mobilfunk, Kabel und Internet von Vodafone.',
       },
       type: 'commercial_provider',
       icon: 'wifi',
@@ -176,8 +170,8 @@ export const utilitiesGuide: GuideCategoryDetail = {
       name: 'O2',
       url: 'https://www.o2online.de/',
       description: {
-        en: 'Neutral example: mobile network and home internet provider.',
-        de: 'Neutrales Beispiel: Mobilfunk- und Internetanbieter.',
+        en: 'Mobile network and home internet plans from O2.',
+        de: 'Mobilfunk- und Internetanbieter mit Kombitarifen.',
       },
       type: 'commercial_provider',
       icon: 'wifi',
@@ -187,8 +181,8 @@ export const utilitiesGuide: GuideCategoryDetail = {
       name: 'ALDI TALK',
       url: 'https://www.alditalk.de/',
       description: {
-        en: 'Neutral example: prepaid mobile SIM starter packs and options.',
-        de: 'Neutrales Beispiel: Prepaid-Mobilfunktarife und Starter-Sets.',
+        en: 'Prepaid mobile SIM starter packs and flexible options.',
+        de: 'Prepaid-Mobilfunktarife und Starter-Sets.',
       },
       type: 'commercial_provider',
       icon: 'wifi',
@@ -198,8 +192,8 @@ export const utilitiesGuide: GuideCategoryDetail = {
       name: 'Lidl Connect',
       url: 'https://www.lidl.de/',
       description: {
-        en: 'Neutral example: retail prepaid mobile options available in supermarkets.',
-        de: 'Neutrales Beispiel: Prepaid-Mobilfunkangebote im Einzelhandel.',
+        en: 'Retail prepaid mobile options available in supermarkets.',
+        de: 'Prepaid-Mobilfunkangebote im Einzelhandel.',
       },
       type: 'commercial_provider',
       icon: 'wifi',
@@ -209,7 +203,7 @@ export const utilitiesGuide: GuideCategoryDetail = {
       name: 'CHECK24',
       url: 'https://www.check24.de/',
       description: {
-        en: 'Commercial comparison portal for broadband, mobile, and electricity tariffs.',
+        en: 'Commercial comparison portal for broadband, mobile and electricity tariffs.',
         de: 'Kommerzielles Vergleichsportal für Internet-, Mobilfunk- und Stromtarife.',
       },
       type: 'commercial_provider',
@@ -220,8 +214,8 @@ export const utilitiesGuide: GuideCategoryDetail = {
       name: 'Bundesnetzagentur',
       url: 'https://www.bundesnetzagentur.de/',
       description: {
-        en: 'Federal Network Agency providing official consumer rights info on telecom & energy.',
-        de: 'Bundesnetzagentur mit offiziellen Verbraucherrechten zu Telekommunikation & Energie.',
+        en: 'Federal Network Agency providing official consumer rights info on telecom and energy.',
+        de: 'Bundesnetzagentur mit offiziellen Verbraucherrechten zu Telekommunikation und Energie.',
       },
       type: 'official_government',
       icon: 'shield',
@@ -231,7 +225,7 @@ export const utilitiesGuide: GuideCategoryDetail = {
       name: 'Rundfunkbeitrag',
       url: 'https://www.rundfunkbeitrag.de/',
       description: {
-        en: 'Official portal to register, update, or share a household broadcasting fee account.',
+        en: 'Official portal to register, update or share a household broadcasting fee account.',
         de: 'Offizielles Portal zur Anmeldung und Verwaltung des Rundfunkbeitrags.',
       },
       type: 'official_government',
@@ -256,7 +250,7 @@ export const utilitiesGuide: GuideCategoryDetail = {
     },
     {
       en: 'In Germany, wall sockets use Type F (Schuko) at 230V / 50Hz. Check your device chargers before plugging them in.',
-      de: 'Deutsche Steckdosen nutzen Typ F (Schuko) mit 230V / 50Hz – prüfe deine Netzteile vor dem Anschließen.',
+      de: 'Deutsche Steckdosen nutzen Typ F (Schuko) mit 230V / 50Hz. Prüfe deine Netzteile vor dem Anschließen.',
     },
   ],
   vocabulary: [
@@ -270,7 +264,7 @@ export const utilitiesGuide: GuideCategoryDetail = {
     {
       term: 'Laufzeit',
       explanation: {
-        en: 'Agreed duration / minimum term of a contract (e.g., monthly, 12 months, or 24 months).',
+        en: 'Agreed duration or minimum term of a contract, such as monthly, 12 months or 24 months.',
         de: 'Vereinbarte Vertragslaufzeit (z. B. monatlich, 12 oder 24 Monate).',
       },
     },
@@ -305,7 +299,7 @@ export const utilitiesGuide: GuideCategoryDetail = {
   ],
   wormsLocalInfo: {
     title: {
-      en: 'Utilities & connectivity in Worms',
+      en: 'Utilities and connectivity in Worms',
       de: 'Versorgung und Internet in Worms',
     },
     summary: {
@@ -322,11 +316,21 @@ export const utilitiesGuide: GuideCategoryDetail = {
   faqs: [
     {
       question: {
+        en: 'How can I arrange home internet and a mobile plan?',
+        de: 'Wie kann ich Festnetz-Internet und einen Mobilfunktarif abschließen?',
+      },
+      answer: {
+        en: 'Check whether your apartment or WG already includes internet. If you need your own connection, compare providers such as Telekom MagentaEINS, Vodafone Kombi and O2 for combined home internet, Wi-Fi, landline and mobile plans. In our shop, the Complete Connectivity Package outlines an estimated budget of EUR 100.00 per month and links directly to these providers.',
+        de: 'Prüfe zuerst, ob in deiner Wohnung oder WG bereits Internet vorhanden ist. Für einen eigenen Anschluss kannst du Kombitarife von Anbietern wie Telekom MagentaEINS, Vodafone Kombi oder O2 vergleichen. Im Shop stellt das Komplett-Konnektivitätspaket ein geschätztes Monatsbudget von 100,00 EUR vor und verlinkt direkt zu den Anbietern.',
+      },
+    },
+    {
+      question: {
         en: 'Do all roommates in a WG pay Rundfunkbeitrag separately?',
         de: 'Müssen alle Mitbewohnenden einer WG den Rundfunkbeitrag einzeln zahlen?',
       },
       answer: {
-        en: 'No. Only one person pays per apartment/household, and roommates can register under that same Beitragsnummer and split the cost privately.',
+        en: 'No. Only one person pays per apartment or household, and roommates can register under that same Beitragsnummer and split the cost privately.',
         de: 'Nein. Pro Wohnung wird nur ein Beitrag gezahlt; Mitbewohnende geben dieselbe Beitragsnummer an und teilen die Kosten intern.',
       },
     },
@@ -336,10 +340,10 @@ export const utilitiesGuide: GuideCategoryDetail = {
         de: 'Wie vergleiche ich Anbieter möglichst neutral?',
       },
       answer: {
-        en: 'Check official provider websites, consumer guidance on Bundesnetzagentur or Verbraucherzentrale, and always read the mandatory contract summary (Vertragszusammenfassung).',
+        en: 'Check official provider websites, consumer guidance on Bundesnetzagentur or Verbraucherzentrale and always read the mandatory contract summary (Vertragszusammenfassung).',
         de: 'Nutze direkte Anbieterseiten, Verbraucherhinweise der Bundesnetzagentur und lies stets die gesetzliche Vertragszusammenfassung.',
       },
     },
   ],
-  recommendedProductIds: ['power-adapter-kit'],
+  recommendedProductIds: ['complete-connectivity-package', 'power-adapter-kit'],
 };

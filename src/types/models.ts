@@ -33,15 +33,42 @@ export interface GuideCategory {
   topicCountLabel: LocalizedText;
 }
 
+export type ProductKind =
+  | 'physical_product'
+  | 'product_bundle'
+  | 'monthly_subscription'
+  | 'external_service';
+
+export type BillingFrequency = 'one_time' | 'monthly';
+
+export interface ProductExternalProvider {
+  name: string;
+  url: string;
+  ctaLabel: LocalizedText;
+}
+
 export interface StarterProduct {
   id: string;
   title: LocalizedText;
   categoryLabel: LocalizedText;
   priceEur: number;
+  billingFrequency: BillingFrequency;
+  productKind: ProductKind;
+  paymentTypeLabel: LocalizedText;
   illustrativeSeller: LocalizedText;
   summary: LocalizedText;
   relatedGuideId: string;
   badge: LocalizedText;
+  imageUrl?: string;
+  includedItems?: LocalizedText[];
+  targetAudience?: LocalizedText[];
+  externalProviders?: ProductExternalProvider[];
+  primaryExternalAction?: {
+    url: string;
+    label: LocalizedText;
+  };
+  disclaimer?: LocalizedText;
+  isAddableToBasket: boolean;
 }
 
 export interface JourneyChecklistPreviewItem {
@@ -68,4 +95,17 @@ export function formatEur(amount: number): string {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(amount);
+}
+
+export function getProductKindLabel(kind: ProductKind, language: AppLanguage): string {
+  switch (kind) {
+    case 'physical_product':
+      return language === AppLanguage.EN ? 'Physical product' : 'Physisches Produkt';
+    case 'product_bundle':
+      return language === AppLanguage.EN ? 'Product bundle' : 'Produktpaket';
+    case 'monthly_subscription':
+      return language === AppLanguage.EN ? 'Monthly subscription' : 'Monatsabonnement';
+    case 'external_service':
+      return language === AppLanguage.EN ? 'External service' : 'Externer Dienst';
+  }
 }
