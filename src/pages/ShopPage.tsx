@@ -6,7 +6,6 @@ import {
   ShoppingCart,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { ProductIcon } from '../components/Icons';
 import { ResilientImage, SectionIntroCard } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
@@ -64,10 +63,11 @@ export function ShopPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="overflow-hidden rounded-3xl border border-[#D0DDD9] bg-white">
         <ResilientImage
-          src="/images/img_starter_pack.jpg"
+          src={`${import.meta.env.BASE_URL}images/img_starter_pack.jpg`}
           alt="WelcomeMate starter essentials for settling in Germany"
           className="h-48 w-full object-cover sm:h-56"
           fallbackTitle="WelcomeMate Starter Shop"
+          loading="eager"
         />
       </div>
 
@@ -114,30 +114,19 @@ export function ShopPage() {
               className="overflow-hidden rounded-3xl border border-[#D0DDD9] bg-white transition-colors hover:border-[#39847B]"
             >
               <div className="flex flex-col md:flex-row">
-                {product.imageUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/product/${product.id}`)}
-                    className="relative h-48 w-full shrink-0 overflow-hidden bg-[#EEF2EC] md:h-auto md:w-64"
-                    aria-label={getLocalizedText(product.title, lang)}
-                  >
-                    <ResilientImage
-                      src={product.imageUrl}
-                      alt={getLocalizedText(product.title, lang)}
-                      className="h-full w-full object-cover"
-                      fallbackTitle={getLocalizedText(product.title, lang)}
-                    />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/product/${product.id}`)}
-                    className="flex h-32 w-full shrink-0 items-center justify-center bg-[#EEF2EC] text-[#124C48] md:h-auto md:w-44"
-                    aria-label={getLocalizedText(product.title, lang)}
-                  >
-                    <ProductIcon productId={product.id} className="h-10 w-10" />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => navigate(`/product/${product.id}`)}
+                  className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#EEF2EC] md:m-5 md:mr-0 md:w-72 md:self-center md:rounded-2xl"
+                  aria-label={getLocalizedText(product.title, lang)}
+                >
+                  <ResilientImage
+                    src={product.imageUrl}
+                    alt={getLocalizedText(product.imageAlt, lang)}
+                    className="h-full w-full object-cover"
+                    fallbackTitle={getLocalizedText(product.title, lang)}
+                  />
+                </button>
 
                 <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                   <div>

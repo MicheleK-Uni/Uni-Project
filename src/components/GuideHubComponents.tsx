@@ -29,7 +29,6 @@ import {
   Zap,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { ProductIcon } from './Icons';
 import { ResilientImage } from './WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
@@ -819,28 +818,24 @@ export function GuideRecommendedProducts({
               className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#D0DDD9] bg-white"
             >
               <div>
-                {product.imageUrl && (
-                  <div className="h-36 w-full overflow-hidden border-b border-[#EEF2EC] bg-[#EEF2EC]">
-                    <ResilientImage
-                      src={product.imageUrl}
-                      alt={getLocalizedText(product.title, language)}
-                      className="h-full w-full object-cover"
-                      fallbackTitle={getLocalizedText(product.title, language)}
-                    />
-                  </div>
-                )}
+                <button
+                  type="button"
+                  onClick={() => navigate(`/product/${product.id}`)}
+                  className="block aspect-[4/3] w-full overflow-hidden border-b border-[#EEF2EC] bg-[#EEF2EC]"
+                  aria-label={getLocalizedText(product.title, language)}
+                >
+                  <ResilientImage
+                    src={product.imageUrl}
+                    alt={getLocalizedText(product.imageAlt, language)}
+                    className="h-full w-full object-cover"
+                    fallbackTitle={getLocalizedText(product.title, language)}
+                  />
+                </button>
                 <div className="p-4">
-                  <div className="flex items-center gap-3">
-                    {!product.imageUrl && (
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2EC] text-[#124C48]">
-                        <ProductIcon productId={product.id} className="h-5 w-5" />
-                      </span>
-                    )}
-                    <p className="text-xs font-semibold text-[#39847B]">
-                      {getProductKindLabel(product.productKind, language)} ·{' '}
-                      {getLocalizedText(product.paymentTypeLabel, language)}
-                    </p>
-                  </div>
+                  <p className="text-xs font-semibold text-[#39847B]">
+                    {getProductKindLabel(product.productKind, language)} ·{' '}
+                    {getLocalizedText(product.paymentTypeLabel, language)}
+                  </p>
                   <button
                     type="button"
                     onClick={() => navigate(`/product/${product.id}`)}

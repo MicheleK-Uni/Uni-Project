@@ -6,7 +6,6 @@ import {
   Users,
 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ProductIcon } from '../components/Icons';
 import { InfoNoticeBanner, ResilientImage } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
@@ -38,30 +37,22 @@ export function ProductDetailPage() {
       </button>
 
       <section className="overflow-hidden rounded-3xl border border-[#D0DDD9] bg-white">
-        {product.imageUrl && (
-          <div className="h-60 w-full overflow-hidden border-b border-[#EEF2EC] bg-[#EEF2EC] sm:h-72">
-            <ResilientImage
-              src={product.imageUrl}
-              alt={getLocalizedText(product.title, lang)}
-              className="h-full w-full object-cover"
-              fallbackTitle={getLocalizedText(product.title, lang)}
-            />
-          </div>
-        )}
+        <div className="aspect-[4/3] w-full max-h-[440px] overflow-hidden border-b border-[#EEF2EC] bg-[#EEF2EC]">
+          <ResilientImage
+            src={product.imageUrl}
+            alt={getLocalizedText(product.imageAlt, lang)}
+            className="h-full w-full object-cover"
+            fallbackTitle={getLocalizedText(product.title, lang)}
+            loading="eager"
+          />
+        </div>
 
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              {!product.imageUrl && (
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2EC] text-[#124C48]">
-                  <ProductIcon productId={product.id} className="h-6 w-6" />
-                </span>
-              )}
-              <p className="text-xs font-semibold text-[#39847B]">
-                {getProductKindLabel(product.productKind, lang)} ·{' '}
-                {getLocalizedText(product.categoryLabel, lang)}
-              </p>
-            </div>
+            <p className="text-xs font-semibold text-[#39847B]">
+              {getProductKindLabel(product.productKind, lang)} ·{' '}
+              {getLocalizedText(product.categoryLabel, lang)}
+            </p>
 
             <button
               type="button"

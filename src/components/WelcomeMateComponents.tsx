@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { GraduationCap, ImageOff, Info } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { UiCopy } from '../data/stringsCatalog';
 import { AppLanguage, getLocalizedText } from '../types/models';
 
@@ -45,11 +46,13 @@ export function ResilientImage({
   alt,
   className = '',
   fallbackTitle,
+  loading = 'lazy',
 }: {
   src: string;
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  loading?: 'lazy' | 'eager';
 }) {
   const [hasError, setHasError] = useState(false);
 
@@ -70,6 +73,8 @@ export function ResilientImage({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
@@ -88,15 +93,46 @@ export function SiteFooter({
 }) {
   return (
     <footer className="rounded-3xl bg-[#124C48] p-6 text-white sm:p-8">
-      <div className="flex items-center gap-2.5">
-        <GraduationCap className="h-5 w-5 shrink-0 text-[#D7F0AC]" aria-hidden="true" />
-        <h2 className="font-display text-lg font-semibold text-white">
-          {getLocalizedText(UiCopy.footerHeader, language)}
-        </h2>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+        <div className="md:col-span-8">
+          <div className="flex items-center gap-2.5">
+            <GraduationCap className="h-5 w-5 shrink-0 text-[#D7F0AC]" aria-hidden="true" />
+            <h2 className="font-display text-lg font-semibold text-white">
+              {getLocalizedText(UiCopy.footerHeader, language)}
+            </h2>
+          </div>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/90">
+            {getLocalizedText(UiCopy.footerDetails, language)}
+          </p>
+        </div>
+
+        <div className="md:col-span-4 md:border-l md:border-white/15 md:pl-6">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-wide text-[#D7F0AC]">
+            {language === AppLanguage.EN ? 'Legal' : 'Rechtliches'}
+          </h3>
+          <ul className="mt-2.5 space-y-2 text-sm">
+            <li>
+              <Link
+                to="/legal-notice"
+                className="inline-flex items-center text-white/90 underline-offset-4 transition-colors hover:text-[#D7F0AC] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7F0AC]"
+              >
+                {language === AppLanguage.EN ? 'Legal Notice' : 'Impressum'}
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/terms"
+                className="inline-flex items-center text-white/90 underline-offset-4 transition-colors hover:text-[#D7F0AC] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7F0AC]"
+              >
+                {language === AppLanguage.EN
+                  ? 'Terms & Conditions'
+                  : 'Allgemeine Geschäftsbedingungen (AGB)'}
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
-      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/90">
-        {getLocalizedText(UiCopy.footerDetails, language)}
-      </p>
+
       <div className="my-5 border-t border-white/20" />
       <div className="flex flex-col gap-3 sm:flex-row">
         <button

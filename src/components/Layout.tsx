@@ -14,7 +14,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
 import { AppLanguage, getLocalizedText } from '../types/models';
-import { ResilientImage } from './WelcomeMateComponents';
+import { ResilientImage, SiteFooter } from './WelcomeMateComponents';
 
 const TOP_LEVEL_PATHS = ['/', '/guides', '/worms', '/shop', '/journey'];
 
@@ -37,6 +37,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
     if (p === '/checkout') return lang === AppLanguage.EN ? 'Checkout Summary' : 'Checkout-Übersicht';
     if (p === '/order-confirmation') return lang === AppLanguage.EN ? 'Order Confirmation' : 'Bestellbestätigung';
     if (p === '/about') return getLocalizedText(UiCopy.navAbout, lang);
+    if (p === '/legal-notice') return lang === AppLanguage.EN ? 'Legal Notice' : 'Impressum';
+    if (p === '/terms') return lang === AppLanguage.EN ? 'Terms & Conditions' : 'AGB';
     return null;
   })();
 
@@ -74,10 +76,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ) : (
               <Link to="/" className="shrink-0">
                 <ResilientImage
-                  src="/images/ic_welcomemate_logo.jpg"
+                  src={`${import.meta.env.BASE_URL}images/ic_welcomemate_logo.jpg`}
                   alt="WelcomeMate Germany logo"
                   className="h-9 w-9 rounded-xl object-cover border border-[#D0DDD9]"
                   fallbackTitle="WM"
+                  loading="eager"
                 />
               </Link>
             )}
@@ -162,9 +165,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 pb-24 md:pb-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {children}
       </main>
+
+      {/* Global Site Footer */}
+      <div className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6 md:pb-10">
+        <SiteFooter
+          language={lang}
+          onAboutClick={() => navigate('/about')}
+          onBasketClick={() => navigate('/basket')}
+        />
+      </div>
 
       {/* Mobile Bottom Navigation */}
       {isTopLevel && (

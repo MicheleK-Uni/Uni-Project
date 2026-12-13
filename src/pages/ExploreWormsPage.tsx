@@ -62,10 +62,11 @@ export function ExploreWormsPage() {
       <section className="overflow-hidden rounded-3xl border border-[#D0DDD9] bg-white">
         <div className="h-52 w-full sm:h-64">
           <ResilientImage
-            src="/images/img_worms_city.jpg"
+            src={`${import.meta.env.BASE_URL}images/img_worms_city.jpg`}
             alt="Worms along the Rhine in Germany"
             className="h-full w-full object-cover"
             fallbackTitle="Worms, Germany"
+            loading="eager"
           />
         </div>
         <div className="p-6">

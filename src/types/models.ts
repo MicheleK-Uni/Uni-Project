@@ -54,7 +54,8 @@ export interface StarterProduct {
   summary: LocalizedText;
   relatedGuideId: string;
   badge: LocalizedText;
-  imageUrl?: string;
+  imageUrl: string;
+  imageAlt: LocalizedText;
   includedItems?: LocalizedText[];
   targetAudience?: LocalizedText[];
   disclaimer?: LocalizedText;

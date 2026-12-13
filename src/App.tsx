@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { WelcomeMateProvider } from './context/WelcomeMateContext';
 import { AboutPage } from './pages/AboutPage';
@@ -10,9 +10,11 @@ import { GuideDetailPage } from './pages/GuideDetailPage';
 import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
 import { JourneyPage } from './pages/JourneyPage';
+import { LegalNoticePage } from './pages/LegalNoticePage';
 import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ShopPage } from './pages/ShopPage';
+import { TermsPage } from './pages/TermsPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -25,7 +27,7 @@ function ScrollToTop() {
 export function App() {
   return (
     <WelcomeMateProvider>
-      <BrowserRouter>
+      <HashRouter>
         <ScrollToTop />
         <Layout>
           <Routes>
@@ -40,10 +42,12 @@ export function App() {
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/legal-notice" element={<LegalNoticePage />} />
+            <Route path="/terms" element={<TermsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>
-      </BrowserRouter>
+      </HashRouter>
     </WelcomeMateProvider>
   );
 }

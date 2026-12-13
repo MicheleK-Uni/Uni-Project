@@ -1,5 +1,6 @@
 import { Minus, Plus, ShoppingBag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { ResilientImage } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
 import { WelcomeMateCatalog } from '../data/welcomeMateCatalog';
@@ -58,27 +59,47 @@ export function BasketPage() {
                   key={product.id}
                   className="flex flex-col gap-3 rounded-2xl border border-[#D0DDD9] bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <p className="text-xs font-semibold text-[#39847B]">
-                      {getProductKindLabel(product.productKind, lang)} ·{' '}
-                      {isMonthly
-                        ? lang === AppLanguage.EN
-                          ? 'Recurring monthly'
-                          : 'Monatlich wiederkehrend'
-                        : lang === AppLanguage.EN
-                          ? 'One-time'
-                          : 'Einmalig'}
-                      {!product.requiresShipping &&
-                        (lang === AppLanguage.EN ? ' · No shipping' : ' · Kein Versand')}
-                    </p>
-                    <h2 className="text-sm font-semibold text-[#172B29] sm:text-base">
-                      {getLocalizedText(product.title, lang)}
-                    </h2>
-                    <p className="tabular-nums text-xs font-medium text-[#124C48]">
-                      {formatEur(product.priceEur)}
-                      {suffix}
-                      {qty > 1 && ` × ${qty} = ${formatEur(lineTotal)}${suffix}`}
-                    </p>
+                  <div className="flex min-w-0 flex-1 items-center gap-3.5">
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/product/${product.id}`)}
+                      className="aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-xl border border-[#D0DDD9] bg-[#EEF2EC] sm:w-24"
+                      aria-label={getLocalizedText(product.title, lang)}
+                    >
+                      <ResilientImage
+                        src={product.imageUrl}
+                        alt={getLocalizedText(product.imageAlt, lang)}
+                        className="h-full w-full object-cover"
+                        fallbackTitle={getLocalizedText(product.title, lang)}
+                      />
+                    </button>
+
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <p className="text-xs font-semibold text-[#39847B]">
+                        {getProductKindLabel(product.productKind, lang)} ·{' '}
+                        {isMonthly
+                          ? lang === AppLanguage.EN
+                            ? 'Recurring monthly'
+                            : 'Monatlich wiederkehrend'
+                          : lang === AppLanguage.EN
+                            ? 'One-time'
+                            : 'Einmalig'}
+                        {!product.requiresShipping &&
+                          (lang === AppLanguage.EN ? ' · No shipping' : ' · Kein Versand')}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/product/${product.id}`)}
+                        className="text-left text-sm font-semibold text-[#172B29] hover:text-[#124C48] sm:text-base"
+                      >
+                        {getLocalizedText(product.title, lang)}
+                      </button>
+                      <p className="tabular-nums text-xs font-medium text-[#124C48]">
+                        {formatEur(product.priceEur)}
+                        {suffix}
+                        {qty > 1 && ` × ${qty} = ${formatEur(lineTotal)}${suffix}`}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-1.5 self-end shrink-0 sm:self-center">

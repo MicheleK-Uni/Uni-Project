@@ -1,7 +1,11 @@
+import beddingImg from '../assets/images/product_bedding_starter_1797191650825.jpg';
+import powerAdapterImg from '../assets/images/product_power_adapter_kit_1797191651180.jpg';
+import adminOrganizerImg from '../assets/images/product_admin_organizer_1797191651663.jpg';
+import mobilityRainImg from '../assets/images/product_mobility_rain_kit_1797191652545.jpg';
 import furnitureImg from '../assets/images/product_furniture_package_1797190262441.jpg';
 import connectivityImg from '../assets/images/product_connectivity_package_1797190262264.jpg';
-import translationImg from '../assets/images/product_translation_service_1797190263230.jpg';
-import deutschlandticketImg from '../assets/images/product_deutschlandticket_1797190266077.jpg';
+import translationImg from '../assets/images/product_translator_service_1797191653934.jpg';
+import deutschlandticketImg from '../assets/images/product_deutschlandticket_pass_1797191653350.jpg';
 import {
   PersonaId,
   type GuideCategory,
@@ -206,6 +210,11 @@ export const WelcomeMateCatalog = {
         en: 'Starter bundle featuring fitted sheet, duvet cover and pillowcase for single beds.',
         de: 'Erstausstattung mit Spannbettlaken, Bettbezug und Kissenbezug für Einzelbetten.',
       },
+      imageUrl: beddingImg,
+      imageAlt: {
+        en: 'Single bed dressed with crisp white cotton duvet cover, sage green fitted sheet and folded towels in a sunlit student room',
+        de: 'Einzelbett mit weißem Baumwoll-Bettbezug, salbeigrünem Spannbettlaken und gefalteten Handtüchern in einem hellen Studentenzimmer',
+      },
       includedItems: [
         { en: 'Fitted sheet (90 x 200 cm)', de: 'Spannbettlaken (90 x 200 cm)' },
         { en: 'Duvet cover (135 x 200 cm)', de: 'Bettbezug (135 x 200 cm)' },
@@ -234,6 +243,11 @@ export const WelcomeMateCatalog = {
         en: 'German socket starter kit to connect international laptops and chargers safely.',
         de: 'Adapter- und Leisten-Set für internationale Laptops und Ladegeräte.',
       },
+      imageUrl: powerAdapterImg,
+      imageAlt: {
+        en: 'White European Type F Schuko 4-way power strip, universal travel plug adapter and braided USB-C cables on an oak desk',
+        de: 'Weiße europäische Schuko-4-fach-Steckdosenleiste, Universal-Reiseadapter und USB-C-Ladekabel auf einem Eichenschreibtisch',
+      },
       includedItems: [
         { en: '4-way Type F Schuko power strip', de: '4-fach Schuko-Steckdosenleiste' },
         { en: 'Universal travel plug adapter for Germany', de: 'Universal-Reiseadapter für Deutschland' },
@@ -261,6 +275,11 @@ export const WelcomeMateCatalog = {
         en: 'Tabbed folder designed to keep lease contracts, Wohnungsgeberbestätigung, passport copies and registration letters neat.',
         de: 'Ordnungsmappe für Mietvertrag, Wohnungsgeberbestätigung, Passkopien und Meldebescheinigung.',
       },
+      imageUrl: adminOrganizerImg,
+      imageAlt: {
+        en: 'Dark teal A4 ring binder organizer with colored tabbed dividers, registration paperwork, pen and notebook on a bright desk',
+        de: 'Dunkelpetrolfarbener A4-Ringordner mit farbigen Registern, Dokumenten, Stift und Notizbuch auf einem hellen Schreibtisch',
+      },
       includedItems: [
         { en: 'A4 water-resistant ring folder', de: 'Wasserabweisende A4-Ordnungsmappe' },
         { en: 'Pre-labeled dividers for Anmeldung and contracts', de: 'Register für Anmeldung und Verträge' },
@@ -287,6 +306,11 @@ export const WelcomeMateCatalog = {
       summary: {
         en: 'Everyday commuting starter bundle for walking and cycling around Worms.',
         de: 'Pendler-Starterpaket für Wege zu Fuß und mit dem Rad in Worms.',
+      },
+      imageUrl: mobilityRainImg,
+      imageAlt: {
+        en: 'Folded dark teal waterproof commuting rain jacket beside a heavy-duty black bicycle U-lock and compact LED bike lights',
+        de: 'Gefaltete dunkelpetrolfarbene Regenjacke neben einem stabilen schwarzen Fahrradbügelschloss und kompakten LED-Fahrradlichtern',
       },
       includedItems: [
         { en: 'Compact waterproof commuting jacket', de: 'Kompakte wasserfeste Regenjacke' },
@@ -316,6 +340,10 @@ export const WelcomeMateCatalog = {
         de: 'Mach deine erste Wohnung bezugsfertig mit einem bezahlbaren Möbelpaket, das die wichtigsten Grundlagen für deinen Start in Deutschland enthält.',
       },
       imageUrl: furnitureImg,
+      imageAlt: {
+        en: 'Bright modern student apartment furnished with a single wooden bed, compact kitchen unit and two tall wooden cupboards',
+        de: 'Helles modernes Studentenzimmer eingerichtet mit einem Holz-Einzelbett, kompakter Küchenzeile und zwei großen Kleiderschränken',
+      },
       includedItems: [
         { en: 'One bed', de: 'Ein Bett' },
         { en: 'Basic kitchen furniture', de: 'Basis-Küchenmöbel' },
@@ -354,6 +382,10 @@ export const WelcomeMateCatalog = {
         de: 'Bleib ab dem ersten Tag in Deutschland verbunden mit einem Komplettpaket für Festnetz-Internet, Festnetztelefonie und unbegrenzte mobile Daten.',
       },
       imageUrl: connectivityImg,
+      imageAlt: {
+        en: 'Modern home workspace with white Wi-Fi router, smartphone and open laptop on a bright desk',
+        de: 'Moderner Heimarbeitsplatz mit weißem WLAN-Router, Smartphone und aufgeklapptem Laptop auf einem hellen Schreibtisch',
+      },
       includedItems: [
         { en: 'Home internet connection', de: 'Festnetz-Internetanschluss' },
         { en: 'Home Wi-Fi', de: 'WLAN für zu Hause' },
@@ -389,6 +421,10 @@ export const WelcomeMateCatalog = {
         de: 'Erhalte professionelle Sprachunterstützung für offizielle Dokumente, Behördentermine und Kommunikation im Alltag.',
       },
       imageUrl: translationImg,
+      imageAlt: {
+        en: 'Friendly professional translator wearing a headset at a wooden desk with a laptop, notepad and printed documents',
+        de: 'Freundliche professionelle Übersetzerin mit Headset am Holzschreibtisch mit Laptop, Notizblock und gedruckten Dokumenten',
+      },
       includedItems: [
         { en: 'Document translation', de: 'Dokumentenübersetzung' },
         { en: 'Certified translations where required', de: 'Beglaubigte Übersetzungen bei Bedarf' },
@@ -426,6 +462,10 @@ export const WelcomeMateCatalog = {
         de: 'Entdecke Deutschland im öffentlichen Nah- und Regionalverkehr mit einem einzigen Monatsabonnement.',
       },
       imageUrl: deutschlandticketImg,
+      imageAlt: {
+        en: 'Hand holding a smartphone displaying a digital QR transit ticket at a modern German railway station with a red regional train',
+        de: 'Hand mit einem Smartphone, das ein digitales QR-Nahverkehrsticket auf einem modernen deutschen Bahnhof mit rotem Regionalzug zeigt',
+      },
       includedItems: [
         { en: 'Local buses', de: 'Stadt- und Regionalbusse' },
         { en: 'Trams', de: 'Straßenbahnen' },

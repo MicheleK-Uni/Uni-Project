@@ -8,8 +8,8 @@ import {
   ShoppingCart,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { GuideCategoryIcon, PersonaIcon, ProductIcon } from '../components/Icons';
-import { ResilientImage, SiteFooter } from '../components/WelcomeMateComponents';
+import { GuideCategoryIcon, PersonaIcon } from '../components/Icons';
+import { ResilientImage } from '../components/WelcomeMateComponents';
 import { useWelcomeMate } from '../context/WelcomeMateContext';
 import { UiCopy } from '../data/stringsCatalog';
 import { WelcomeMateCatalog } from '../data/welcomeMateCatalog';
@@ -38,10 +38,11 @@ export function HomePage() {
         <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
           <div className="relative min-h-[220px] lg:col-span-5 lg:min-h-[320px]">
             <ResilientImage
-              src="/images/img_hero_worms.jpg"
+              src={`${import.meta.env.BASE_URL}images/img_hero_worms.jpg`}
               alt="Newcomers arriving in Worms, Germany"
               className="h-full w-full object-cover lg:absolute lg:inset-0"
               fallbackTitle="WelcomeMate Germany · Worms"
+              loading="eager"
             />
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7">
@@ -211,7 +212,7 @@ export function HomePage() {
         <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
           <div className="relative min-h-[200px] lg:col-span-5">
             <ResilientImage
-              src="/images/img_worms_city.jpg"
+              src={`${import.meta.env.BASE_URL}images/img_worms_city.jpg`}
               alt="Worms Rhine riverfront illustration"
               className="h-full w-full object-cover lg:absolute lg:inset-0"
               fallbackTitle="Worms, Germany"
@@ -272,53 +273,33 @@ export function HomePage() {
                 className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#D0DDD9] bg-white transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#39847B]"
               >
                 <div>
-                  {product.imageUrl ? (
-                    <div className="relative h-36 w-full overflow-hidden border-b border-[#EEF2EC] bg-[#EEF2EC]">
-                      <button
-                        type="button"
-                        onClick={() => navigate(`/product/${product.id}`)}
-                        className="block h-full w-full text-left"
-                        aria-label={getLocalizedText(product.title, lang)}
-                      >
-                        <ResilientImage
-                          src={product.imageUrl}
-                          alt={getLocalizedText(product.title, lang)}
-                          className="h-full w-full object-cover"
-                          fallbackTitle={getLocalizedText(product.title, lang)}
-                        />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toggleFavorite(product.id)}
-                        className="absolute right-2.5 top-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#475E5B] shadow-sm transition-colors hover:bg-white"
-                        aria-label={isFavorite ? 'Remove favorite' : 'Favorite'}
-                        aria-pressed={isFavorite}
-                      >
-                        <Heart
-                          className={`h-4 w-4 ${isFavorite ? 'fill-[#124C48] text-[#124C48]' : ''}`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-between px-4 pt-4">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2EC] text-[#124C48]">
-                        <ProductIcon productId={product.id} className="h-5 w-5" />
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => toggleFavorite(product.id)}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#475E5B] transition-colors hover:bg-[#EEF2EC]"
-                        aria-label={isFavorite ? 'Remove favorite' : 'Favorite'}
-                        aria-pressed={isFavorite}
-                      >
-                        <Heart
-                          className={`h-5 w-5 ${isFavorite ? 'fill-[#124C48] text-[#124C48]' : ''}`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
-                  )}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#EEF2EC] bg-[#EEF2EC]">
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/product/${product.id}`)}
+                      className="block h-full w-full text-left"
+                      aria-label={getLocalizedText(product.title, lang)}
+                    >
+                      <ResilientImage
+                        src={product.imageUrl}
+                        alt={getLocalizedText(product.imageAlt, lang)}
+                        className="h-full w-full object-cover"
+                        fallbackTitle={getLocalizedText(product.title, lang)}
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleFavorite(product.id)}
+                      className="absolute right-2.5 top-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#475E5B] shadow-sm transition-colors hover:bg-white"
+                      aria-label={isFavorite ? 'Remove favorite' : 'Favorite'}
+                      aria-pressed={isFavorite}
+                    >
+                      <Heart
+                        className={`h-4 w-4 ${isFavorite ? 'fill-[#124C48] text-[#124C48]' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
 
                   <div className="p-4">
                     <p className="text-xs font-semibold text-[#39847B]">
@@ -410,13 +391,6 @@ export function HomePage() {
           </button>
         </div>
       </section>
-
-      {/* Site Footer */}
-      <SiteFooter
-        language={lang}
-        onAboutClick={() => navigate('/about')}
-        onBasketClick={() => navigate('/basket')}
-      />
     </div>
   );
 }
