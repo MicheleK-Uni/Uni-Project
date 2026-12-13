@@ -1,9 +1,9 @@
-import beddingImg from '../assets/images/product_bedding_starter_1797191650825.jpg';
+import beddingImg from '../assets/images/product_folded_bedding_1797193131757.jpg';
 import powerAdapterImg from '../assets/images/product_power_adapter_kit_1797191651180.jpg';
 import adminOrganizerImg from '../assets/images/product_admin_organizer_1797191651663.jpg';
 import mobilityRainImg from '../assets/images/product_mobility_rain_kit_1797191652545.jpg';
 import furnitureImg from '../assets/images/product_furniture_package_1797190262441.jpg';
-import connectivityImg from '../assets/images/product_connectivity_package_1797190262264.jpg';
+import connectivityImg from '../assets/images/product_connectivity_setup_1797192908472.jpg';
 import translationImg from '../assets/images/product_translator_service_1797191653934.jpg';
 import deutschlandticketImg from '../assets/images/product_deutschlandticket_pass_1797191653350.jpg';
 import {
@@ -212,8 +212,8 @@ export const WelcomeMateCatalog = {
       },
       imageUrl: beddingImg,
       imageAlt: {
-        en: 'Single bed dressed with crisp white cotton duvet cover, sage green fitted sheet and folded towels in a sunlit student room',
-        de: 'Einzelbett mit weißem Baumwoll-Bettbezug, salbeigrünem Spannbettlaken und gefalteten Handtüchern in einem hellen Studentenzimmer',
+        en: 'Neatly folded white fitted sheet, warm beige duvet cover and light grey pillowcase stacked on a plain light studio background',
+        de: 'Ordentlich gefaltetes weißes Spannbettlaken, beigefarbener Bettbezug und hellgrauer Kissenbezug auf schlichtem hellem Studiohintergrund',
       },
       includedItems: [
         { en: 'Fitted sheet (90 x 200 cm)', de: 'Spannbettlaken (90 x 200 cm)' },
@@ -383,8 +383,8 @@ export const WelcomeMateCatalog = {
       },
       imageUrl: connectivityImg,
       imageAlt: {
-        en: 'Modern home workspace with white Wi-Fi router, smartphone and open laptop on a bright desk',
-        de: 'Moderner Heimarbeitsplatz mit weißem WLAN-Router, Smartphone und aufgeklapptem Laptop auf einem hellen Schreibtisch',
+        en: 'Modern home internet setup with white Wi-Fi router, smartphone, cordless landline telephone and open laptop on an oak desk',
+        de: 'Modernes Heim-Internet-Setup mit weißem WLAN-Router, Smartphone, schnurlosem Festnetztelefon und aufgeklapptem Laptop auf einem Eichenschreibtisch',
       },
       includedItems: [
         { en: 'Home internet connection', de: 'Festnetz-Internetanschluss' },
