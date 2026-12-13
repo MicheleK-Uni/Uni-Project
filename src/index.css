@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus_jakarta_sans.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --wm-primary: #124C48;
+  --wm-secondary: #39847B;
+  --wm-lime: #D7F0AC;
+  --wm-canvas: #F7F8F4;
+  --wm-text: #172B29;
+  --wm-surface: #FFFFFF;
+  --wm-surface-mint: #EEF2EC;
+  --wm-surface-alt: #E7EFEA;
+  --wm-surface-lime: #EBF7D4;
+  --wm-muted: #475E5B;
+  --wm-border: #D0DDD9;
+}
+
+@layer base {
+  html {
+    background-color: var(--wm-canvas);
+    color: var(--wm-text);
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -3,5 +3,4 @@
   "description": "Independent academic Master's e-commerce prototype combining a newcomer guide hub and illustrative starter shop for Worms, Germany.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-  // Das ist ein Kommentar
 }
